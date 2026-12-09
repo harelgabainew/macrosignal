@@ -43,3 +43,15 @@ Implement full-SVD PCA with population standard deviations, mean imputation and 
 ## Phase 4 — development plan
 
 Generate all 72 development origins sequentially, all three targets, four horizons, ten core models plus zero. Preserve forecast rows, rank/conditioning diagnostics and cached PCA parameters; inspect failures and runtime. Use direct forecasts with exact group memberships, never a fitted full-sample factor path. After this runtime check, freeze source, configuration, eligibility and code commit before any held-out scoring. Latest projections remain explicitly unscored even when their endpoint happens to exist in the snapshot.
+
+### Development runtime inspection and bounded additions
+
+The complete core development run produced **9,504 predictions in 11.95 seconds**, with **zero invalid fits**. Ranks were 7 (AR), 8 (domains), 10 (global3); maximum condition number 56.64. Every model within each fold used the same training-row hash. Parameters were cached only for identical target/cutoff pairs. This establishes capacity to include the brief's fixed global1 and joint8 comparisons without changing core forecasts or selecting on test performance. Under the user's end-to-end authorization, include those two specified secondary models and matured-error empirical intervals; these are bounded parts of the supplied design. No model search, additional dataset or new hypothesis is added. Bootstrap significance is deferred; rankings will remain descriptive.
+
+Run all 13 models again on development and preserve the earlier core bundle. Fix interval quantiles at 0.10/0.90 with NumPy linear interpolation, minimum 60 earlier matured OOS residuals. Build the evaluator separately from prediction generation, test its interval maturity on fixtures, and freeze this code before generating test forecasts. The development error distribution will be inspected, but will not select settings.
+
+### Final development results and held-out freeze
+
+**15 tests passed in 1.98s.** The final development bundle has **11,232 predictions**, zero invalid or impossible endpoints, and took **13.05 seconds**. No core forecast changed when secondary models were added. Broad factors helped development CPI (global3 skill 5.66–10.38%) but hurt production (−3.70 to −12.79%); unemployment varied by horizon/model. These differences reinforce the need for the held-out evaluation. No parameters or thresholds were selected from those results.
+
+Freeze the current specification, source/eligibility hashes, all research source-file hashes and a new Git commit. Produce the **221 test origins plus one latest origin**, 156 predictions per origin (120 core), sequentially. The resulting forecast ledger will be hashed before scoring. The development bundles reference an earlier commit while code was being implemented; the held-out run receives the newly committed, exact source version and a separate freeze receipt.

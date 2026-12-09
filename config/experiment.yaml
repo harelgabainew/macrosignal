@@ -11,7 +11,10 @@ global_components: 3
 min_train: 180
 screen_coverage: 0.90
 origin_group_coverage: 0.80
-models: [ar, global3, domain_1, domain_2, domain_3, domain_4, domain_5, domain_6, domain_7, domain_8, zero]
+models: [ar, global3, domain_1, domain_2, domain_3, domain_4, domain_5, domain_6, domain_7, domain_8, zero, global1, joint8]
+interval_min_calibration: 60
+interval_quantiles: [0.10, 0.90]
+interval_quantile_method: linear
 periods:
   2007-2009: ['2007-01', '2009-12']
   2010-2019: ['2010-01', '2019-12']

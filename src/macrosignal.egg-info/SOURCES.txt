@@ -1,7 +1,0 @@
-pyproject.toml
-src/macrosignal/__init__.py
-src/macrosignal.egg-info/PKG-INFO
-src/macrosignal.egg-info/SOURCES.txt
-src/macrosignal.egg-info/dependency_links.txt
-src/macrosignal.egg-info/top_level.txt
-tests/test_environment.py
