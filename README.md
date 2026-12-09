@@ -4,6 +4,7 @@
 
 ## Open the finished work
 
+- [Hosted MacroSignal website](https://macrosignal.harel-gabai-7431.chatgpt.site): published through OpenAI Sites with owner-only access; sign in with the owning ChatGPT account.
 - [Research report](report/MacroSignal_Report.pdf): 12 pages, including executive summary, all three atlases, negative results, methods, failure analysis and references.
 - [Editable presentation](report/MacroSignal_Presentation.pptx): 10 slides with speaker notes, editable tables and charts.
 - [Slide reading copy](report/MacroSignal_Slides.pdf) and [timed speaking script](report/presentation_script.md).

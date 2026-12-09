@@ -2,7 +2,9 @@
 
 The research repository is **https://github.com/harelgabainew/macrosignal**, created as a private repository on 9 December 2026. The `master` branch retains the original pre-test commit and subsequent validated implementation. The README includes the extra export/build steps needed after a Git clone; the submission ZIP already includes those generated files.
 
-The website uses OpenAI's Sites publishing workflow. It is registered as `MacroSignal`, project `appgprj_6b1995fc82108191bdff5305733344e8`. Its audience is owner-only by default. The first publication receipt is recorded in `docs/site_deployment.json` once the native deployment succeeds.
+The website is published at **https://macrosignal.harel-gabai-7431.chatgpt.site** through OpenAI Sites, project `appgprj_6b1995fc82108191bdff5305733344e8`. The native deployment reported **succeeded** on 9 December 2026. Its audience is owner-only; sign in with the owning ChatGPT account. The exact version, deployment ID and source commit are recorded in `docs/site_deployment.json`.
+
+The browser handoff could not open a tab because the browser access host was unavailable. Deployment is confirmed by the native Sites result; a fresh hosted browser session was not visually inspected. The unchanged application had already passed its desktop/mobile browser acceptance tests locally.
 
 The dedicated hosting checkout is the sibling `macrosignal-site` directory. It contains the same React/TypeScript source, locked npm dependencies, static research evidence and validated production build. It has a separate Sites source repository; the main GitHub repository remains the complete scientific project. The host does not run Python models or call FRED at request time.
 

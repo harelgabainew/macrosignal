@@ -1,0 +1,12 @@
+{
+  "project_id": "appgprj_6b1995fc82108191bdff5305733344e8",
+  "deployment_id": "appgdep_6b1997285c388191929dcd927a04a35b",
+  "version_id": "appgprj_6b1995fc82108191bdff5305733344e8~appgver_c36fff275e348191928b8bb5d78ed41b",
+  "status": "succeeded",
+  "url": "https://macrosignal.harel-gabai-7431.chatgpt.site",
+  "updated_at": "2026-12-09T18:01:18.713029+00:00",
+  "source_commit": "21ac30bfc553c7dbda49b6295d7b18a45e56e615",
+  "github_repository": "https://github.com/harelgabainew/macrosignal",
+  "audience": "owner-only",
+  "verification": "OpenAI Sites native deployment reported succeeded. Previously validated React build copied with exact source/data parity. Browser handoff unavailable because the browser access host was unavailable."
+}
