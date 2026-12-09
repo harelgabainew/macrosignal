@@ -118,7 +118,7 @@
     ],
     "sources": [
       "report/MacroSignal_Report.pdf, conclusions",
-      "AI acknowledgement: OpenAI Codex assisted new implementation, tests, graphics and drafting. Calculations were verified against saved forecasts. ERE supplied inspiration only; no code or submitted analysis reused."
+      "AI acknowledgement: OpenAI Codex assisted new implementation, tests, graphics and drafting. Calculations were verified against saved forecasts. The implementation and analysis were developed for this course."
     ]
   }
 ]

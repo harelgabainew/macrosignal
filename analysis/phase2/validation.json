@@ -1,0 +1,15 @@
+{
+  "passed": true,
+  "command": ".venv-run\\Scripts\\python.exe -m pytest -q tests analysis\\phase2\\test_analysis.py",
+  "tests_passed": 29,
+  "existing_tests": 21,
+  "new_analysis_tests": 8,
+  "elapsed_seconds": 9.53,
+  "frozen_inputs_unchanged": true,
+  "saved_metric_rows_independently_verified": 780,
+  "saved_rolling_rows_independently_verified": 29016,
+  "model_refits": 0,
+  "frontend_changed": false,
+  "new_frontend_features_tested": false,
+  "scope": "Phase 0 privacy edits and Phase 1 descriptive analysis only"
+}

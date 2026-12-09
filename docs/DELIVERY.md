@@ -11,7 +11,7 @@ The supplied **CSCI E-116 Final Project** instructions (William Yu, Fall 2026) a
 | Report and executive summary | 12-page PDF plus editable Markdown/Python source; all atlases, failure case, limits and references |
 | Presentation cap | 10 editable PowerPoint slides, speaker notes, PDF reading copy and estimated 10-minute speaking/demo script |
 | Reproducibility | Pinned Python/npm dependencies, hashes, configs, scientific outputs, tests and independent clean-run receipts |
-| AI and independence | Concise acknowledgement in report/README; new implementation and analysis, no ERE code reused |
+| AI and independence | Concise acknowledgement in report/README; new implementation and analysis for this course |
 
 The supplied course PDF states **December 17, 2026 at midnight via Canvas**. No Canvas timezone or current upload settings have been independently verified. The prepared files are local deliverables; presentation delivery/recording and Canvas upload have not occurred. The script provides a live-demo sequence and notes for PowerPoint narration, with timings as estimates rather than a claimed rehearsal.
 

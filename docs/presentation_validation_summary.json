@@ -1,107 +1,117 @@
 {
-  "schemaVersion": "presentation-finalization.v1",
-  "finalSha256": "beb090ae33dba41fbce0bc4801864afaf25658e01e7c28200781cd446c0a7e8e",
-  "byteCount": 187624,
-  "packageIntegrity": {
-    "chart_count": 2,
-    "claim_boundary": "Structural package checks only; no slide text, notes, formulas, chart values, or native PowerPoint execution were inspected.",
-    "finding_count": 0,
-    "findings": [],
-    "notes_parts_skipped": 10,
-    "relationship_part_count": 34,
-    "slide_count": 10,
-    "status": "pass",
-    "exitCode": 0,
-    "findingCount": 0,
-    "warnings": []
-  },
-  "presentationLayout": {
-    "finding_count": 0,
-    "findings": [],
-    "font_policy": {
-      "chart_workbook_text_uses": {
-        "ppt/embeddings/chart-data-snapshot-001.xlsx": 31,
-        "ppt/embeddings/chart-data-snapshot-002.xlsx": 11
-      },
-      "checked_text_script_count": 244,
-      "native_font_rendering_verified": false,
-      "observed_font_families": [
-        "Arial"
-      ],
-      "observed_font_use_counts": {
-        "Arial": 244
-      },
-      "passed": true,
-      "performed": true,
-      "primary_font_families": [
-        "Arial"
-      ],
-      "size_grid": {
-        "increment_pt": 0.5,
-        "nonconforming_uses": 0,
+  "original_finalization": {
+    "schemaVersion": "presentation-finalization.v1",
+    "finalSha256": "beb090ae33dba41fbce0bc4801864afaf25658e01e7c28200781cd446c0a7e8e",
+    "byteCount": 187624,
+    "packageIntegrity": {
+      "chart_count": 2,
+      "claim_boundary": "Structural package checks only; no slide text, notes, formulas, chart values, or native PowerPoint execution were inspected.",
+      "finding_count": 0,
+      "findings": [],
+      "notes_parts_skipped": 10,
+      "relationship_part_count": 34,
+      "slide_count": 10,
+      "status": "pass",
+      "exitCode": 0,
+      "findingCount": 0,
+      "warnings": []
+    },
+    "presentationLayout": {
+      "finding_count": 0,
+      "findings": [],
+      "font_policy": {
+        "chart_workbook_text_uses": {
+          "ppt/embeddings/chart-data-snapshot-001.xlsx": 31,
+          "ppt/embeddings/chart-data-snapshot-002.xlsx": 11
+        },
+        "checked_text_script_count": 244,
+        "native_font_rendering_verified": false,
+        "observed_font_families": [
+          "Arial"
+        ],
+        "observed_font_use_counts": {
+          "Arial": 244
+        },
         "passed": true,
-        "preserved_source_uses": 0
+        "performed": true,
+        "primary_font_families": [
+          "Arial"
+        ],
+        "size_grid": {
+          "increment_pt": 0.5,
+          "nonconforming_uses": 0,
+          "passed": true,
+          "preserved_source_uses": 0
+        }
+      },
+      "semantic_headings_checked_by_slide": {
+        "1": 2,
+        "2": 3,
+        "3": 2,
+        "4": 5,
+        "5": 2,
+        "6": 2,
+        "7": 2,
+        "8": 2,
+        "9": 2,
+        "10": 2
+      },
+      "slide_count": 10,
+      "slide_size_in": [
+        13.3333,
+        7.5
+      ],
+      "speaker_notes_slides_checked": 10,
+      "subtitle_rules": {
+        "checked_slides": 10,
+        "matched_rules": [],
+        "passed": true,
+        "performed": true,
+        "template_sha256": null
+      },
+      "warning_count": 0,
+      "warnings": [],
+      "exitCode": 0,
+      "findingCount": 0,
+      "fontPolicy": {
+        "chart_workbook_text_uses": {
+          "ppt/embeddings/chart-data-snapshot-001.xlsx": 31,
+          "ppt/embeddings/chart-data-snapshot-002.xlsx": 11
+        },
+        "checked_text_script_count": 244,
+        "native_font_rendering_verified": false,
+        "observed_font_families": [
+          "Arial"
+        ],
+        "observed_font_use_counts": {
+          "Arial": 244
+        },
+        "passed": true,
+        "performed": true,
+        "primary_font_families": [
+          "Arial"
+        ],
+        "size_grid": {
+          "increment_pt": 0.5,
+          "nonconforming_uses": 0,
+          "passed": true,
+          "preserved_source_uses": 0
+        }
       }
     },
-    "semantic_headings_checked_by_slide": {
-      "1": 2,
-      "2": 3,
-      "3": 2,
-      "4": 5,
-      "5": 2,
-      "6": 2,
-      "7": 2,
-      "8": 2,
-      "9": 2,
-      "10": 2
-    },
-    "slide_count": 10,
-    "slide_size_in": [
-      13.3333,
-      7.5
-    ],
-    "speaker_notes_slides_checked": 10,
-    "subtitle_rules": {
-      "checked_slides": 10,
-      "matched_rules": [],
-      "passed": true,
+    "firstPartyImport": {
       "performed": true,
-      "template_sha256": null
-    },
-    "warning_count": 0,
-    "warnings": [],
-    "exitCode": 0,
-    "findingCount": 0,
-    "fontPolicy": {
-      "chart_workbook_text_uses": {
-        "ppt/embeddings/chart-data-snapshot-001.xlsx": 31,
-        "ppt/embeddings/chart-data-snapshot-002.xlsx": 11
-      },
-      "checked_text_script_count": 244,
-      "native_font_rendering_verified": false,
-      "observed_font_families": [
-        "Arial"
-      ],
-      "observed_font_use_counts": {
-        "Arial": 244
-      },
       "passed": true,
-      "performed": true,
-      "primary_font_families": [
-        "Arial"
-      ],
-      "size_grid": {
-        "increment_pt": 0.5,
-        "nonconforming_uses": 0,
-        "passed": true,
-        "preserved_source_uses": 0
-      }
+      "slideCount": 10,
+      "sha256": "beb090ae33dba41fbce0bc4801864afaf25658e01e7c28200781cd446c0a7e8e"
     }
   },
-  "firstPartyImport": {
-    "performed": true,
-    "passed": true,
-    "slideCount": 10,
-    "sha256": "beb090ae33dba41fbce0bc4801864afaf25658e01e7c28200781cd446c0a7e8e"
-  }
+  "current_file_sha256": "9e5d9f9169789dba945e12a906cf0ce9f573b155cda9b5e2ef25460ffb02873e",
+  "current_file_bytes": 187607,
+  "revision": "Privacy edit to one speaker-note entry; all other ZIP members byte-identical to validated original",
+  "changed_parts": [
+    "ppt/notesSlides/notesSlide10.xml"
+  ],
+  "current_numeric_validation": "docs/deliverable_validation.json",
+  "slide_pdf_byte_identical": true
 }

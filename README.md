@@ -11,7 +11,7 @@
 - [Experiment journal](docs/journal.md): explanations before each phase, actual outputs, decisions and interpretations.
 - [Artifact schemas](docs/ARTIFACTS.md), [validation evidence](docs/VALIDATION.md), and [delivery/course alignment](docs/DELIVERY.md).
 
-The [submission ZIP](https://github.com/harelgabainew/macrosignal/releases/download/v1.0.0/MacroSignal_Submission.zip) includes the built application. From its extracted project directory, with Python installed:
+The current local submission ZIP in the sibling `submission` directory includes the built application. From its extracted project directory, with Python installed:
 
 ```powershell
 python scripts/serve.py
@@ -142,4 +142,4 @@ python scripts/report.py
 
 ## Independence and AI acknowledgement
 
-The research question was inspired by a separate ERE project. MacroSignal's implementation, source panel, forecasting analysis and submitted outputs are new; no proprietary ERE code or previously submitted analysis was reused. OpenAI Codex assisted implementation, testing, visualization and drafting. Verification includes independent metrics, chronological leakage tests, clean reproduction, browser tests and inspection of exported pages/slides. This is the course's Option B use of AI to build an analytical product; AI does not generate the forecasts.
+MacroSignal's implementation, forecasting analysis and submitted outputs were developed for this course using the documented FRED-MD source panel. No previously submitted analysis was reused. OpenAI Codex assisted implementation, testing, visualization and drafting. Verification includes independent metrics, chronological leakage tests, clean reproduction, browser tests and inspection of exported pages/slides. This is the course's Option B use of AI to build an analytical product; AI does not generate the forecasts.

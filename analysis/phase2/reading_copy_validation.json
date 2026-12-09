@@ -1,0 +1,58 @@
+{
+  "passed": true,
+  "browser": "Microsoft Edge, headless",
+  "checks": [
+    {
+      "file": "FINDINGS.html",
+      "width": 1440,
+      "title": "MacroSignal: Phase II analytical findings",
+      "images": 5,
+      "viewport": 1440,
+      "bodyWidth": 1440,
+      "headingCount": 8,
+      "tableCount": 3,
+      "scripts": 0,
+      "links": 24,
+      "externalRequests": 0
+    },
+    {
+      "file": "STORYTELLING_PLAN.html",
+      "width": 1440,
+      "title": "MacroSignal: proposed storytelling structure",
+      "images": 0,
+      "viewport": 1440,
+      "bodyWidth": 1440,
+      "headingCount": 8,
+      "tableCount": 2,
+      "scripts": 0,
+      "links": 2,
+      "externalRequests": 0
+    },
+    {
+      "file": "FINDINGS.html",
+      "width": 390,
+      "title": "MacroSignal: Phase II analytical findings",
+      "images": 5,
+      "viewport": 390,
+      "bodyWidth": 390,
+      "headingCount": 8,
+      "tableCount": 3,
+      "scripts": 0,
+      "links": 24,
+      "externalRequests": 0
+    },
+    {
+      "file": "STORYTELLING_PLAN.html",
+      "width": 390,
+      "title": "MacroSignal: proposed storytelling structure",
+      "images": 0,
+      "viewport": 390,
+      "bodyWidth": 390,
+      "headingCount": 8,
+      "tableCount": 2,
+      "scripts": 0,
+      "links": 2,
+      "externalRequests": 0
+    }
+  ]
+}

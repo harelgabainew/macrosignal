@@ -1,0 +1,15 @@
+{
+  "rmse_domain_ar_wins": 48,
+  "rmse_domain_both_wins": 8,
+  "mae_domain_both_wins": 15,
+  "rmse_both_wins_all_cpi": true,
+  "rmse_both_wins_under_one_pct": 7,
+  "labor_h12_mae_skill_vs_zero_pct": 2.85913774386614,
+  "labor_h12_rmse_skill_vs_zero_pct": -40.0133350335124,
+  "labor_h12_april_2020_sse_share_pct": 58.8691884254144,
+  "domain_ar_sign_changes": 89,
+  "domain_both_positive_all_periods": 0,
+  "proposed_slides": 10,
+  "proposed_seconds": 570,
+  "timing_status": "estimated; not rehearsed"
+}

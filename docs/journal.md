@@ -2,7 +2,7 @@
 
 ## Phase 0 — plan (9 December 2026)
 
-Create an independent repository, isolated Python environment and reproducible CPU pipeline. No code, data or measurements from ERE or the earlier Idea 26 investigations are reused. Read both supplied MacroSignal briefs and all five pages of the course final-project instructions. The user's latest instruction authorizes all phases and replaces Streamlit with a real frontend; use React/TypeScript and static, immutable research artifacts, without a custom forecasting server. This also supersedes the earlier Phase 2 stop and intermediate review gates. No research thresholds, target definitions or split dates change.
+Create an independent repository, isolated Python environment and reproducible CPU pipeline. The implementation and measurements are new for this course; no previously submitted analysis is reused. Read both supplied MacroSignal briefs and all five pages of the course final-project instructions. The user's latest instruction authorizes all phases and replaces Streamlit with a real frontend; use React/TypeScript and static, immutable research artifacts, without a custom forecasting server. This also supersedes the earlier Phase 2 stop and intermediate review gates. No research thresholds, target definitions or split dates change.
 
 First verify imports and a smoke test. Next obtain the latest accessible dated official FRED-MD file and its metadata, preserve original bytes, and reconcile identifiers and transformations. Data and methodological failures must be recorded before proceeding. Optional statistical extensions will be considered only after core runtime is measured; no new research question will be added.
 

@@ -1,0 +1,14 @@
+{
+  "passed": true,
+  "source": "original scored forecast ledger, independently pivoted losses and error sums",
+  "claims_checked": [
+    "48 AR-relative RMSE wins",
+    "8 both-baseline RMSE wins, all CPI",
+    "7 of 8 gains below 1%",
+    "15 both-baseline MAE wins",
+    "labor h12 MAE and RMSE skills",
+    "April 2020 labor h12 squared-error share",
+    "10 slides and 570 estimated seconds"
+  ],
+  "period_counts_verified_in": "test_analysis.py::test_horizon_and_period_summaries"
+}

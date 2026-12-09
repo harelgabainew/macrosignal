@@ -1,11 +1,10 @@
 {
   "passed": true,
   "archive": "MacroSignal_Submission.zip",
-  "archive_bytes": 154727911,
-  "archive_sha256": "777999e5d58de74988cd5fb30c92d1c0e00d43060c38c76c96330ee2cef393d3",
+  "archive_bytes": 154728056,
+  "archive_sha256": "9e16f9c51736bbb1b4c2bc0dca32174ad59534c9fd609fc8fca8bff22e51254e",
   "files": 13029,
-  "uncompressed_bytes": 617248428,
+  "uncompressed_bytes": 617249639,
   "all_member_hashes_verified": true,
-  "elapsed_seconds": 16.44,
-  "publication_update": "README plus hosting notes and verified Sites deployment receipt; scientific outputs unchanged"
+  "publication_update": "Privacy wording and speaker-note cleanup; scientific outputs and visible slides unchanged"
 }

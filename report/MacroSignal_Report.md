@@ -259,7 +259,7 @@ The main contribution is an auditable forecasting product that makes those limit
 
 Independence and AI assistance
 
-The idea was inspired by a separate ERE project, but MacroSignal uses new code, a new source panel and a new chronological forecasting analysis. No previously submitted analysis or proprietary ERE code was reused. OpenAI Codex assisted implementation, testing, visualization and report/deck drafting. Saved forecasts, independent metric checks and browser tests provide verification. The materials do not claim that a student presentation or Canvas submission has occurred.
+The implementation and chronological forecasting analysis were developed for this course using the documented FRED-MD source panel. No previously submitted analysis was reused. OpenAI Codex assisted implementation, testing, visualization and report/deck drafting. Saved forecasts, independent metric checks and browser tests provide verification. The materials do not claim that a student presentation or Canvas submission has occurred.
 
 References
 

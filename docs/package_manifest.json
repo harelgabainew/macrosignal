@@ -14,8 +14,8 @@
     },
     {
       "path": "README.md",
-      "bytes": 12038,
-      "sha256": "9af3bd0045282686f64f1f13d9ec7d78461c13849e978af98ab9d2d088f919e9"
+      "bytes": 12100,
+      "sha256": "d921673f9ac9ae35073b4d5ca89e6dd90ddc079915f965c7c876065222171595"
     },
     {
       "path": "artifacts/development-core/eligibility.json",
@@ -339,8 +339,8 @@
     },
     {
       "path": "docs/DELIVERY.md",
-      "bytes": 2280,
-      "sha256": "17cb7f9ed10711f7e8f45bd529a35fee02499744d02636bced5baa079d001d5a"
+      "bytes": 2294,
+      "sha256": "7abbe746c4715247ce64c5e8eb3670702cad11c1b9d884026aa32fcce8986637"
     },
     {
       "path": "docs/HOSTING.md",
@@ -360,7 +360,7 @@
     {
       "path": "docs/deliverable_validation.json",
       "bytes": 829,
-      "sha256": "cf711ae812cd4c6b0857dd7807c4726f81306a345cbd7fd39a363b5938f91363"
+      "sha256": "70eca2a8fb4e7717b62e14da3e4e14fa2f6af0b8a0776c891e255c54425a44d3"
     },
     {
       "path": "docs/documented_reproduction.json",
@@ -374,13 +374,13 @@
     },
     {
       "path": "docs/journal.md",
-      "bytes": 21611,
-      "sha256": "7188cece04f70c23030e10cf294a91740ffffb49d14e5c396a6be4d3acad29a5"
+      "bytes": 21736,
+      "sha256": "7936292bc787b822d919f0893f190a096dcd8d38f6b1b2bb52c1b876d1cbd150"
     },
     {
       "path": "docs/presentation_validation_summary.json",
-      "bytes": 2804,
-      "sha256": "d429dba4e3f603b36f697f878871b507815331a4ce4f5c9945412f2593c85ccf"
+      "bytes": 3467,
+      "sha256": "ab16319163de6a62a2e25396c191bde4257b513759681fb46a0f0a8c4ec06da6"
     },
     {
       "path": "docs/site_deployment.json",
@@ -64849,18 +64849,18 @@
     },
     {
       "path": "report/MacroSignal_Presentation.pptx",
-      "bytes": 187624,
-      "sha256": "beb090ae33dba41fbce0bc4801864afaf25658e01e7c28200781cd446c0a7e8e"
+      "bytes": 187607,
+      "sha256": "9e5d9f9169789dba945e12a906cf0ce9f573b155cda9b5e2ef25460ffb02873e"
     },
     {
       "path": "report/MacroSignal_Report.md",
-      "bytes": 25733,
-      "sha256": "7754ad11cbe63601d406cc7ba27cb678feafc789ee4a9a6567513493e71e89e9"
+      "bytes": 25696,
+      "sha256": "5d15d404492b5f241cba8a5065f3b9c6e0067683f7e37ce62d9a17e522d4afc2"
     },
     {
       "path": "report/MacroSignal_Report.pdf",
-      "bytes": 943559,
-      "sha256": "6cc383a04557fc1f50ed8a07ab8eccef75adbee4d788c7026d49760d4cb5f214"
+      "bytes": 943513,
+      "sha256": "965f7372010454f50dc113633fdc57d494608bf19c0c05d039d953bf48ed3db1"
     },
     {
       "path": "report/MacroSignal_Slides.pdf",
@@ -64919,8 +64919,8 @@
     },
     {
       "path": "report/presentation_script.md",
-      "bytes": 8842,
-      "sha256": "7e27084a17640a5156bbc54567cea69af8a42acb8faea57ec5f06b1252113d83"
+      "bytes": 8900,
+      "sha256": "98fbc83f68112ba9bf302c3e8efc68d490ca10f106316e6c32ea68e59f218948"
     },
     {
       "path": "report/screenshots/atlas-desktop.png",
@@ -64954,8 +64954,8 @@
     },
     {
       "path": "report/slide_source.json",
-      "bytes": 9469,
-      "sha256": "6a75b28ced083635f066b1eccafff94052119fdafd8a657bc7d26f8bb46025c8"
+      "bytes": 9587,
+      "sha256": "1bdd9cd8728e2273bc2f2df9163f9dfaae5058cce8d1069b4b61339cc5154482"
     },
     {
       "path": "requirements.in",
@@ -65034,8 +65034,8 @@
     },
     {
       "path": "scripts/report.py",
-      "bytes": 27450,
-      "sha256": "351c0162b81e7fa3dff84f0ff4064134281731a346331eef77042405c130b325"
+      "bytes": 27584,
+      "sha256": "c97d8b1355557a286b820807f345c18d207357dee8f23c72917dd4517249dda8"
     },
     {
       "path": "scripts/reproduce.py",
@@ -65054,8 +65054,8 @@
     },
     {
       "path": "scripts/slides.mjs",
-      "bytes": 25246,
-      "sha256": "9bdbbdc752bac7a6eab67f87a725d0b2e034c9108ee4e64901432b07825ddcd0"
+      "bytes": 25383,
+      "sha256": "ee88bcab410074bb5e961a2f368b740ff967c71804b176e0a4c2ffc52fb72b34"
     },
     {
       "path": "scripts/validate_deliverables.py",
