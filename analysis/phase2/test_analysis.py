@@ -15,6 +15,14 @@ def test_all_protected_inputs_unchanged():
     for path,digest in json.loads((HERE/'input_hashes.json').read_text()).items():
         assert hashlib.sha256((ROOT/path).read_bytes()).hexdigest()==digest,path
 
+def test_input_guard_contains_only_portable_project_files():
+    import subprocess
+    inputs=json.loads((HERE/'input_hashes.json').read_text())
+    assert not any(part.endswith('.egg-info') or part=='__pycache__' for path in inputs for part in Path(path).parts)
+    if (ROOT/'.git').exists():
+        tracked=set(subprocess.check_output(['git','-C',str(ROOT),'ls-files'],text=True).splitlines())
+        assert set(inputs)<=tracked
+
 def test_outcomes_independently_from_target_levels():
     levels=pd.read_csv(ROOT/'data/processed/target_levels.csv',index_col='month')
     unique=F.drop_duplicates(['target','horizon','origin'])

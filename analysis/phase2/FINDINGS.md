@@ -115,7 +115,7 @@ See the [proposed storytelling structure](STORYTELLING_PLAN.md) for ten slides t
 
 ## Verification and reproduction
 
-**29 tests passed**: 21 existing scientific/artifact tests and eight new analysis tests. The latter independently check outcomes against target levels, matched benchmark aggregation, ranking reversals, contribution accounting, horizon/period summaries, rolling maturity, common-origin sensitivity and episode values. Frozen data, code, configuration and forecast hashes are unchanged. The report/deck numerical validator also passed after the privacy edit.
+**30 tests passed**: 21 existing scientific/artifact tests and 9 new analysis tests. The latter independently check outcomes against target levels, matched benchmark aggregation, ranking reversals, contribution accounting, horizon/period summaries, rolling maturity, common-origin sensitivity, episode values and portable input guards. Frozen data, code, configuration and forecast hashes are unchanged. The report/deck numerical validator also passed after the privacy edit.
 
 The eight figures are generated from saved tables and were visually inspected. [JOURNAL.md](JOURNAL.md) records plans, actual outputs, interpretations and limitations before each successive stage. The [analysis README](README.md) gives reproduction commands and distinguishes the research review bundle from the existing course submission. No model was refitted, no new data were downloaded, and no prospective performance claim is made.
 

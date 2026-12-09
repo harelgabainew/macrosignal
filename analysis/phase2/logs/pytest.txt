@@ -1,3 +1,8 @@
 Command: .venv-run\Scripts\python.exe -m pytest -q tests analysis\phase2\test_analysis.py
 .............................                                            [100%]
 29 passed in 9.53s
+
+Final rerun after the input-guard portability fix and added clean-checkout test:
+Command: .venv-run\Scripts\python.exe -m pytest -q tests analysis\phase2\test_analysis.py
+..............................                                           [100%]
+30 passed in 8.69s

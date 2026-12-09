@@ -36,7 +36,7 @@ def verify_inputs():
     assert digest(RUN/'forecasts.csv')==manifest['forecasts_sha256']
     assert digest(RUN/'experiment.yaml')==freeze['config_sha256']
     snapshot=HERE/'input_hashes.json'
-    paths=sorted(p for d in ['artifacts','data','src','config'] for p in (ROOT/d).rglob('*') if p.is_file() and '__pycache__' not in p.parts and p.suffix!='.pyc' and not p.name.startswith(('candidate_','retry.')) and p.name!='index.html')
+    paths=sorted(p for d in ['artifacts','data','src','config'] for p in (ROOT/d).rglob('*') if p.is_file() and '__pycache__' not in p.parts and not any(part.endswith('.egg-info') for part in p.parts) and p.suffix!='.pyc' and not p.name.startswith(('candidate_','retry.')) and p.name!='index.html')
     hashes={p.relative_to(ROOT).as_posix():digest(p) for p in paths}
     if snapshot.exists():assert hashes==json.loads(snapshot.read_text()),'Protected input changed'
     else:write_json(snapshot,hashes)

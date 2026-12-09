@@ -9,8 +9,8 @@
     },
     {
       "path": "analyze.py",
-      "bytes": 33433,
-      "sha256": "a7ab4568d753b0020a983a0cdd41eb6c24cfffd8a76f1a195ab5989b366529aa"
+      "bytes": 33493,
+      "sha256": "291d77010fa9970001cd76be84f6a218b86a5c880f79cb3251c7a32556164101"
     },
     {
       "path": "check_reading_copies.mjs",
@@ -109,23 +109,23 @@
     },
     {
       "path": "FINDINGS.html",
-      "bytes": 664294,
-      "sha256": "d51fd317c2d92626ec527fca4e1ccaa3dda5e1e22e496d0acfec4dbe66429f50"
+      "bytes": 664313,
+      "sha256": "eb24ee66cba326dcbcc58925d7c28bd3da8d5456cc68b7c36ef2aa0679050878"
     },
     {
       "path": "FINDINGS.md",
-      "bytes": 14012,
-      "sha256": "46c4147b89172e716f78b0bcba067ab10878feaf2fe39d6ef4696bd4bb7e506b"
+      "bytes": 14031,
+      "sha256": "243176c9916061d82def811472b991eac41357745fece12c1c9e6e434f0576b1"
     },
     {
       "path": "input_hashes.json",
-      "bytes": 8596,
-      "sha256": "a69045beea99fb24b85d76e895f40fe34b48b106c23381cc1a9dc17ce28d21c6"
+      "bytes": 8144,
+      "sha256": "9459a161c518a18a3c1f14d3e881fa599af443c62fabbfb136110acf1b09805c"
     },
     {
       "path": "JOURNAL.md",
-      "bytes": 12968,
-      "sha256": "633ec9928d1d374c0b2a226df759f40ea3cf5cfad0703e150cc506dea8b09992"
+      "bytes": 13763,
+      "sha256": "ee1f3287b221fee7a68027be77ba3433b33210d8a11a838a1c26c1c16a8ac45f"
     },
     {
       "path": "logs/01_benchmark.json",
@@ -159,8 +159,8 @@
     },
     {
       "path": "logs/pytest.txt",
-      "bytes": 189,
-      "sha256": "0a326e0a1858b11fe6feb32af2a2c09743ad7f01f3ffe114ec7ee5903cb4685d"
+      "bytes": 460,
+      "sha256": "f8dcc4263a827d57ad51696f6a64e3e7bdb6dc9ae5a44966ad5d0954dab5a05b"
     },
     {
       "path": "reading_copy_validation.json",
@@ -339,18 +339,18 @@
     },
     {
       "path": "test_analysis.py",
-      "bytes": 7757,
-      "sha256": "086627ca73a897fac8128afd721b891e90f062f82e737f0452c85bdba486bcf8"
+      "bytes": 8191,
+      "sha256": "96ceea4e275bf02026148fadffbc7b7a72b997e8564919b224df20a063cc20cc"
     },
     {
       "path": "validation.json",
-      "bytes": 527,
-      "sha256": "46918a93b87bfd9b7cc1a8b45c8bd0dad257cadedf4e88e226acff7f56a0a95e"
+      "bytes": 757,
+      "sha256": "805d5ca264ae654c3c0bd5967b8d9fc3cba4a10fbfb06325614669d8fe2e8288"
     },
     {
       "path": "write_findings.py",
-      "bytes": 28948,
-      "sha256": "96e7a0e8512fad7c24ffd4379f13bf9b11f0de0cad2d8042aade9ccce5e151a7"
+      "bytes": 29000,
+      "sha256": "6c16c06698010f911ba9bb9bf7ae9abfc6c59bdea9a9244c7e52d6fbdc4583de"
     }
   ],
   "excluded": "frozen source datasets and Python environment; use existing project for execution"

@@ -69,9 +69,5 @@
   "src/macrosignal/evaluate.py": "49b612ed653359eb8dbef227bb19ba1ce2104d37ee42112438ca470824bd273b",
   "src/macrosignal/factors.py": "cce9981c71e72eedb8efd9787f78201da7f0ee06e6f80fd628b13dfc9abf5474",
   "src/macrosignal/models.py": "71739d3de2d4da381bb41d32fab85cbd7ff68b6fd85587e21d4befe998e63939",
-  "src/macrosignal/transforms.py": "d483ad6c775d26006cdb1ef039884c47e66713ee393ffc512da0385a1e45688e",
-  "src/macrosignal.egg-info/dependency_links.txt": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
-  "src/macrosignal.egg-info/PKG-INFO": "38d273d1810638568b8488895d85377939cbfbadd8736abb3e90bd4b576f72aa",
-  "src/macrosignal.egg-info/SOURCES.txt": "e5d89af2d929fc52af97722040c2283f9b08ce2c2f7e642f20e7192e97d230fe",
-  "src/macrosignal.egg-info/top_level.txt": "a508452eb5d3fd04d42d6b9a860a08d0698fef3f9621a3918b88e5dc94740d67"
+  "src/macrosignal/transforms.py": "d483ad6c775d26006cdb1ef039884c47e66713ee393ffc512da0385a1e45688e"
 }
