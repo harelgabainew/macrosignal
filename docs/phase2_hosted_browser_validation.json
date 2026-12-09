@@ -1,0 +1,22 @@
+{
+  "passed": true,
+  "browser_stats": {
+    "startTime": "2026-12-09T19:59:05.653Z",
+    "duration": 28379.762,
+    "expected": 12,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "build_bytes": 208968865,
+  "factor_files": 6426,
+  "all_history_values_preserved": true,
+  "personal_account_required_for_local_test": false,
+  "model_refits": 0,
+  "shared_asset_hashes": {
+    "charts-BCvv44rE.js": "3e8d88670256182760292992603f10a2f2611e51f9887002208545a8c3fb2084",
+    "index-DNRvp9QZ.js": "27942c29445559df1098c51f69c3efe29b1e80c09557b26b9655c4021f2834f1",
+    "index-rRKf5I7_.css": "c98203ef7755e81c26efaae1c71033d5729fb80151c9e609e9712de24333c6a6",
+    "react-l0sNRNKZ.js": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+  }
+}

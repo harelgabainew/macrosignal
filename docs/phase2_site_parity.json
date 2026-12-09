@@ -13,5 +13,6 @@
     },
     "browser_tests_passed": 11,
     "model_refits": 0
-  }
+  },
+  "scope": "Initial parity before lossless hosting encoding; see phase2_hosted_encoding_validation.json for the final equivalent transport"
 }

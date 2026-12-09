@@ -8,6 +8,8 @@ The browser handoff could not open a tab because the browser access host was una
 
 The dedicated hosting checkout is the sibling `macrosignal-site` directory. It contains the same React/TypeScript source, locked npm dependencies, static research evidence and validated production build. It has a separate Sites source repository; the main GitHub repository remains the complete scientific project. The host does not run Python models or call FRED at request time.
 
+The expanded hosting archive limit requires a lossless transport encoding for factor histories. After building, run `python scripts/compact_site_factors.py --source public/data/factors --target dist/data/factors --receipt hosting_encoding.json` in the hosting checkout. Repeated `{month, score}` keys become array positions. All dates, values, metadata and weights are retained exactly; 6,426 files and 3,483,447 history rows were round-trip verified. The app accepts both formats. The offline submission retains the original JSON objects. See `phase2_hosted_encoding_validation.json`; no rounding, refitting or sampling is involved.
+
 The tracked hosting manifest is:
 
 ```json

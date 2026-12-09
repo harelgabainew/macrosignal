@@ -4,7 +4,7 @@ Phases 0 and 1 were reviewed and approved. Phases 2–5 deliver the six-view Rea
 
 The central scientific conclusion remains conditional: 48 domain comparisons beat AR on RMSE, but only eight beat both baselines, all for CPI. The labor unemployment model's MAE improvement coexists with a 40.01% RMSE loss against zero change. April 2020 accounts for 58.87% of its squared error. All 71 protected inputs and the original evaluation sample are preserved; no model was refitted or retuned.
 
-The final source passed 30 scientific/analysis tests and 11 browser tests. Independent checks reproduce 4,680 comparisons and important report and slide numbers. Every one of the 15 report pages and ten slides was rendered and inspected. The static fallback works without a server, account or external request.
+The final source passed 30 scientific/analysis tests and 12 browser tests. Independent checks reproduce 4,680 comparisons and important report and slide numbers. Every one of the 15 report pages and ten slides was rendered and inspected. The static fallback works without a server, account or external request. The hosted build uses a lossless history encoding to meet the archive limit; all 6,426 factor files round-trip exactly, with no rounding or removed observations.
 
 The submission archive includes a built application. Extract it, open a terminal in `macrosignal`, run `python scripts/serve.py`, and visit `http://127.0.0.1:4173`. Node, API keys, downloaded models and personal accounts are unnecessary for viewing. Editable source, pinned data, original scientific artifacts, Phase II tables, tests and validation receipts accompany it. `docs/package_manifest.json` inventories every archived file.
 

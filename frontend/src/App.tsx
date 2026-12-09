@@ -16,6 +16,8 @@ const level=(r:Forecast,g:number)=>r.target==='UNRATE'?r.y_origin+g:r.y_origin*M
 function download(name:string,rows:object[]){if(!rows.length)return;const keys=Object.keys(rows[0]);const quote=(v:unknown)=>'"'+String(v??'').replaceAll('"','""')+'"';const csv=[keys,...rows.map(r=>keys.map(k=>(r as Record<string,unknown>)[k]))].map(row=>row.map(quote).join(',')).join('\n');const url=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8;'}));const a=document.createElement('a');a.href=url;a.download=name;a.click();URL.revokeObjectURL(url);}
 function MetricNumber({label,value,sub}:{label:string;value:string;sub?:string}){return <div className="metric-number"><span>{label}</span><strong>{value}</strong>{sub&&<small>{sub}</small>}</div>}
 const factorCache=new Map<string,Factor>();
+type FactorTransport=Omit<Factor,'components'>&{components:(Omit<Factor['components'][number],'history'>&{history:({month:string;score:number}|[string,number])[]})[]};
+function decodeFactor(v:FactorTransport):Factor{return {...v,components:v.components.map(c=>({...c,history:c.history.map(r=>Array.isArray(r)?{month:r[0],score:r[1]}:r)}))};}
 
 export default function App(){
  const [data,setData]=useState<Data|null>(null),[error,setError]=useState('');
@@ -29,7 +31,7 @@ export default function App(){
  const baseline=data?.forecasts.find(r=>r.target===target&&r.horizon===horizon&&r.model_id==='ar'&&r.origin===origin);
  const ids=selected?.fit_ids?.split(';')??[];const fitId=ids[Math.min(factorIndex,ids.length-1)];
  useEffect(()=>{setFactorIndex(0);setComponent(0)},[model,target,horizon,origin]);
- useEffect(()=>{setFactor(null);setFactorError('');if(!fitId||tab!=='inspector')return;const cached=factorCache.get(fitId);if(cached){setFactor(cached);return;}const controller=new AbortController();fetch(`./data/factors/${fitId}.json`,{signal:controller.signal}).then(r=>{if(!r.ok)throw Error('This recorded factor fit could not be loaded. Choose another origin or reload.');return r.json()}).then((v:Factor)=>{factorCache.set(fitId,v);setFactor(v)}).catch(e=>{if(e.name!=='AbortError')setFactorError(String(e))});return()=>controller.abort();},[fitId,tab]);
+ useEffect(()=>{setFactor(null);setFactorError('');if(!fitId||tab!=='inspector')return;const cached=factorCache.get(fitId);if(cached){setFactor(cached);return;}const controller=new AbortController();fetch(`./data/factors/${fitId}.json`,{signal:controller.signal}).then(r=>{if(!r.ok)throw Error('This recorded factor fit could not be loaded. Choose another origin or reload.');return r.json()}).then((raw:FactorTransport)=>{const v=decodeFactor(raw);factorCache.set(fitId,v);setFactor(v)}).catch(e=>{if(e.name!=='AbortError')setFactorError(String(e))});return()=>controller.abort();},[fitId,tab]);
  const lookup=useMemo(()=>new Map(data?.metrics.map(r=>[`${r.target}|${r.horizon}|${r.model_id}|${r.period}`,r])??[]),[data]);
  if(error)return <main className="load-state"><h1>Unable to open MacroSignal</h1><p>{error}</p><button onClick={()=>location.reload()}>Retry loading</button></main>;
  if(!data||!phase)return <main className="load-state"><Activity size={32}/><h1>Opening the research atlas</h1><p>Loading the recorded forecasts and their provenance…</p></main>;

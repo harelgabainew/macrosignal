@@ -6,9 +6,9 @@
   "scientific_tests": 30,
   "scientific_seconds": 9.11,
   "browser_stats": {
-    "startTime": "2026-12-09T19:45:28.244Z",
-    "duration": 26393.255,
-    "expected": 11,
+    "startTime": "2026-12-09T19:58:21.100Z",
+    "duration": 28468.586,
+    "expected": 12,
     "skipped": 0,
     "unexpected": 0,
     "flaky": 0
@@ -25,5 +25,13 @@
   "personal_account_required": false,
   "model_refits": 0,
   "scientific_dependency_environment": "Existing pinned environment; tests loaded the freshly extracted source",
-  "note": "Final archive adds current documentation, test coverage and receipts. Scientific inputs, app build and delivered PDF/PPTX remain byte-identical to the tested extraction."
+  "note": "The final shared frontend supports both full and lossless hosted histories. The verified extracted build was refreshed and all 12 browser tests passed. Frozen inputs and PDF/PPTX bytes remain unchanged.",
+  "initial_extraction_browser_stats": {
+    "startTime": "2026-12-09T19:45:28.244Z",
+    "duration": 26393.255,
+    "expected": 11,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  }
 }

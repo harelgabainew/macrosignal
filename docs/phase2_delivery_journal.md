@@ -51,3 +51,7 @@ The final local build passed 30 scientific/analysis tests and 11 browser tests. 
 An early verification command ran before archive writing had finished and correctly rejected the incomplete ZIP. After the writer completed, the archive integrity and extraction checks passed. The final package is assembled from the verified extraction with current documentation, tests and receipts; the app build, scientific inputs and PDF/PPTX bytes remain unchanged. Publication retains old commits and releases.
 
 Interpretation: the delivered demonstration is usable without the owning account, and its evidence agrees with the frozen ledger. Technical completion does not imply a measured presentation rehearsal or Canvas submission. The current script is a 570-second timing plan.
+
+## Hosting compatibility correction
+
+The first publication credential expired during preparation and was renewed. The next upload was rejected by Sites' expanded-archive limit. All 6,426 factor histories are needed, so no fits or observations were removed. A lossless transport encoding replaces repeated history object keys with `[month, score]` positions in the hosted build only. All 3,483,447 rows decode exactly to the original objects, saving 55,735,152 bytes. The shared frontend accepts both encodings; the submission retains its original full-precision JSON. A dedicated browser test checks compact histories, component selection, chart rendering and unchanged weight exports. Both delivery formats are retested before publication.

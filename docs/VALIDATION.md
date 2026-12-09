@@ -5,11 +5,12 @@ Validation was performed on 9 December 2026. The current Phase II delivery is su
 | Current Phase II check | Observed result | Receipt |
 |---|---|---|
 | Scientific and analysis suites | 30 passed in 8.14 seconds; no model refits | `phase2_final_validation.json` |
-| Complete final browser suite | 11 passed in 27.5 seconds, zero skipped, flaky or failed; includes standalone fallback | `phase2_final_validation.json` |
+| Complete final browser suite | 12 passed in 28.5 seconds, zero skipped, flaky or failed; includes standalone fallback and lossless hosting encoding | `phase2_final_validation.json` |
 | Independent ledger checks | All 4,680 comparison rows, 71 protected hashes, four native slide charts, 32 heatmap cells and important report tables | `phase2_all_numeric_validation.json` |
 | Presentation and visual review | 10 editable slides, four native charts, two tables, four embedded workbooks; every slide inspected | `phase2_presentation_validation.json` |
 | Report visual review | 15 pages; every page inspected, figure aspect ratios and formula superscript repaired | `phase2_report_visual_validation.json` |
-| Account-free package launch | Fresh extraction: 30 scientific tests in 9.11 seconds, 11 browser tests in 26.4 seconds; standard-library server with site packages disabled | `phase2_clean_package_validation.json` and submission `package_receipt.json` |
+| Account-free package launch | Fresh extraction: 30 scientific tests in 9.11 seconds; refreshed final build: 12 browser tests in 28.5 seconds; standard-library server with site packages disabled | `phase2_clean_package_validation.json` and submission `package_receipt.json` |
+| Hosted factor transport | All 6,426 files and 3,483,447 history rows decode exactly; 55,735,152 bytes saved | `phase2_hosted_encoding_validation.json` |
 
 The final app tests exercise 360 task/metric/comparator/period selections, all 24 network edges, keyboard navigation, linked controls, exact factor fits, maturity timing, concealed replay exports, favorable CPI presets and six mobile views. External network traffic is blocked for offline tests. The static fallback also opens directly as a file on desktop and mobile with all seven embedded images loaded.
 
