@@ -1,0 +1,21 @@
+{
+  "passed": true,
+  "command": "python scripts/reproduce.py --prefix documented",
+  "independent_environment": true,
+  "comparison_output": [
+    "MATCH development-final forecasts.csv 11232",
+    "MATCH development-final scored_forecasts.csv 11232",
+    "MATCH development-final metrics.csv 156",
+    "MATCH development-final factor_fits.csv 2739",
+    "MATCH development-final factor_weights.csv 123504",
+    "MATCH development-final fit_diagnostics.csv 11232",
+    "MATCH macrosignal-202611-v1 forecasts.csv 34632",
+    "MATCH macrosignal-202611-v1 scored_forecasts.csv 34632",
+    "MATCH macrosignal-202611-v1 metrics.csv 780",
+    "MATCH macrosignal-202611-v1 factor_fits.csv 7854",
+    "MATCH macrosignal-202611-v1 factor_weights.csv 354144",
+    "MATCH macrosignal-202611-v1 fit_diagnostics.csv 34632",
+    "MATCH macrosignal-202611-v1 rolling_metrics.csv 29016",
+    "PASS: reproduced scientific evidence agrees with the submitted run."
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "passed": true,
+  "stats": {
+    "startTime": "2026-12-09T17:42:53.707Z",
+    "duration": 6533.274,
+    "expected": 4,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "tests": [
+    "all outcomes and horizons match actual metrics; signs, period and exports work",
+    "lab and replay keep forecasts fixed and conceal outcomes; latest remains unscored",
+    "inspector uses the selected exact fit and component, with honest no-factor states",
+    "narrow layout stays within viewport and operates without external network"
+  ],
+  "browser": "installed Microsoft Edge; Playwright; desktop and 390px mobile",
+  "clean_build": true,
+  "commands": [
+    {
+      "command": [
+        "npm.cmd",
+        "ci",
+        "--offline",
+        "--no-audit",
+        "--no-fund"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "npm.cmd",
+        "run",
+        "build"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "npm.cmd",
+        "test"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "<clean-checkout>\\.venv\\Scripts\\python.exe",
+        "-m",
+        "pytest",
+        "-q"
+      ],
+      "exit_code": 0
+    }
+  ]
+}

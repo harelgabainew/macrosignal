@@ -1,0 +1,30 @@
+{
+  "passed": true,
+  "report_pages": 12,
+  "report_sha256": "6cc383a04557fc1f50ed8a07ab8eccef75adbee4d788c7026d49760d4cb5f214",
+  "presentation_slides": 10,
+  "presentation_sha256": "beb090ae33dba41fbce0bc4801864afaf25658e01e7c28200781cd446c0a7e8e",
+  "speaker_note_parts": 10,
+  "native_table_slides": [
+    2,
+    3,
+    5,
+    6
+  ],
+  "native_charts": [
+    {
+      "chart": 1,
+      "series": 3,
+      "matched_saved_data": true
+    },
+    {
+      "chart": 2,
+      "series": 1,
+      "matched_saved_data": true
+    }
+  ],
+  "embedded_workbooks": 2,
+  "planned_script_seconds": 600,
+  "powerpoint_reading_copy_pages": 10,
+  "checks": "Report benchmark values and key claims; native atlas values; native chart caches; slide/notes/workbook counts. Visual review recorded separately in journal."
+}

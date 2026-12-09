@@ -1,0 +1,110 @@
+{
+  "passed": true,
+  "python": "3.13.5",
+  "dependency_install": "offline cache; independent virtual environment",
+  "source": "pinned local bytes; no data or package download",
+  "numerical_tolerance": {
+    "atol": 1e-10,
+    "rtol": 1e-12
+  },
+  "comparisons": [
+    {
+      "run": "development-final",
+      "file": "forecasts.csv",
+      "rows": 11232,
+      "passed": true
+    },
+    {
+      "run": "development-final",
+      "file": "scored_forecasts.csv",
+      "rows": 11232,
+      "passed": true
+    },
+    {
+      "run": "development-final",
+      "file": "metrics.csv",
+      "rows": 156,
+      "passed": true
+    },
+    {
+      "run": "development-final",
+      "file": "factor_fits.csv",
+      "rows": 2739,
+      "passed": true
+    },
+    {
+      "run": "development-final",
+      "file": "factor_weights.csv",
+      "rows": 123504,
+      "passed": true
+    },
+    {
+      "run": "development-final",
+      "file": "fit_diagnostics.csv",
+      "rows": 11232,
+      "passed": true
+    },
+    {
+      "run": "development-final",
+      "file": "rolling_metrics.csv",
+      "rows": 0,
+      "passed": true,
+      "note": "No development rolling table by design"
+    },
+    {
+      "run": "macrosignal-202611-v1",
+      "file": "forecasts.csv",
+      "rows": 34632,
+      "passed": true
+    },
+    {
+      "run": "macrosignal-202611-v1",
+      "file": "scored_forecasts.csv",
+      "rows": 34632,
+      "passed": true
+    },
+    {
+      "run": "macrosignal-202611-v1",
+      "file": "metrics.csv",
+      "rows": 780,
+      "passed": true
+    },
+    {
+      "run": "macrosignal-202611-v1",
+      "file": "factor_fits.csv",
+      "rows": 7854,
+      "passed": true
+    },
+    {
+      "run": "macrosignal-202611-v1",
+      "file": "factor_weights.csv",
+      "rows": 354144,
+      "passed": true
+    },
+    {
+      "run": "macrosignal-202611-v1",
+      "file": "fit_diagnostics.csv",
+      "rows": 34632,
+      "passed": true
+    },
+    {
+      "run": "macrosignal-202611-v1",
+      "file": "rolling_metrics.csv",
+      "rows": 29016,
+      "passed": true
+    }
+  ],
+  "commands": [
+    {
+      "command": [
+        "<clean-checkout>\\.venv\\Scripts\\python.exe",
+        "-m",
+        "pytest",
+        "-q"
+      ],
+      "exit_code": 0
+    }
+  ],
+  "comparison_resumed": true,
+  "verification_stage_seconds": 28.77
+}

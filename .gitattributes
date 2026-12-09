@@ -3,3 +3,7 @@
 *.pdf binary
 *.zip binary
 *.pptx binary
+# These bytes are referenced by provenance hashes and must survive checkout.
+data/** -text
+artifacts/** -text
+docs/*.json -text

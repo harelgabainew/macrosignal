@@ -7,3 +7,13 @@ frontend/dist/
 tmp/
 *.pyc
 *.egg-info/
+.chart-data-*/
+frontend/public/data/
+frontend/test-results/
+frontend/*.tsbuildinfo
+docs/frontend_test_results.json
+docs/*_log.txt
+report/*_v[0-9]*.pptx
+data/raw/candidate_*
+data/raw/retry.*
+data/raw/index.html
