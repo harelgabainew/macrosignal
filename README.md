@@ -11,7 +11,7 @@
 - [Experiment journal](docs/journal.md): explanations before each phase, actual outputs, decisions and interpretations.
 - [Artifact schemas](docs/ARTIFACTS.md), [validation evidence](docs/VALIDATION.md), and [delivery/course alignment](docs/DELIVERY.md).
 
-The submission ZIP includes the built application. From its extracted project directory, with Python installed:
+The [submission ZIP](https://github.com/harelgabainew/macrosignal/releases/download/v1.0.0/MacroSignal_Submission.zip) includes the built application. From its extracted project directory, with Python installed:
 
 ```powershell
 python scripts/serve.py

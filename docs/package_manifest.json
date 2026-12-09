@@ -14,8 +14,8 @@
     },
     {
       "path": "README.md",
-      "bytes": 10868,
-      "sha256": "e1035891414ae5936f37e6f9f65bc77678a67a35374f201e2f3b8a0ced71419a"
+      "bytes": 12038,
+      "sha256": "9af3bd0045282686f64f1f13d9ec7d78461c13849e978af98ab9d2d088f919e9"
     },
     {
       "path": "artifacts/development-core/eligibility.json",
@@ -343,6 +343,11 @@
       "sha256": "17cb7f9ed10711f7e8f45bd529a35fee02499744d02636bced5baa079d001d5a"
     },
     {
+      "path": "docs/HOSTING.md",
+      "bytes": 2400,
+      "sha256": "964e90d57ec3da7005533e9571bd2403945acb711cefd340e27889f2ff167b14"
+    },
+    {
       "path": "docs/VALIDATION.md",
       "bytes": 3632,
       "sha256": "08de02c0196741cca5a1dfe9b75d3f0acc86d8e508d15db8e0b06e1c70c79900"
@@ -376,6 +381,11 @@
       "path": "docs/presentation_validation_summary.json",
       "bytes": 2804,
       "sha256": "d429dba4e3f603b36f697f878871b507815331a4ce4f5c9945412f2593c85ccf"
+    },
+    {
+      "path": "docs/site_deployment.json",
+      "bytes": 748,
+      "sha256": "68dd88b59ba51c18a4c86dbe34af622076150edafac03efa9b33efe5988bac69"
     },
     {
       "path": "frontend/dist/assets/charts-Dsb5ijS_.js",
