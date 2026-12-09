@@ -10,13 +10,32 @@
 - [Experiment journal](docs/journal.md): explanations before each phase, actual outputs, decisions and interpretations.
 - [Artifact schemas](docs/ARTIFACTS.md), [validation evidence](docs/VALIDATION.md), and [delivery/course alignment](docs/DELIVERY.md).
 
-The built application is included. From this directory, with Python installed:
+The submission ZIP includes the built application. From its extracted project directory, with Python installed:
 
 ```powershell
 python scripts/serve.py
 ```
 
 Open **http://127.0.0.1:4173**. The application needs no API key, account, Node installation, model download or external network connection to display the packaged results. It fetches local static files; use the server rather than opening `index.html` as a file. Stop with Ctrl+C. If that port is occupied, use `python scripts/serve.py --port 4174`.
+
+The private source repository is [harelgabainew/macrosignal](https://github.com/harelgabainew/macrosignal). A Git clone contains the scientific source, pinned inputs, results and reports. Generated frontend data and build output are omitted from Git; recreate them before running the app or the full test suite:
+
+```powershell
+git clone https://github.com/harelgabainew/macrosignal.git
+cd macrosignal
+python -m venv .venv
+.venv\Scripts\python.exe -m pip install -r requirements.txt -e .
+.venv\Scripts\python.exe scripts/export_frontend.py
+.venv\Scripts\python.exe scripts/compact_frontend.py
+cd frontend
+npm ci
+npm run build
+cd ..
+.venv\Scripts\python.exe -m pytest -q
+python scripts/serve.py
+```
+
+These export steps use the saved results and do not refit the research models. [Hosting notes](docs/HOSTING.md) describe the separate OpenAI Sites deployment.
 
 The interface has a predictive atlas, forecast lab, exact-fit factor inspector and historical replay. Target, horizon, information set and origin stay linked. Replay conceals its outcome and comparison-export outcome fields until reveal; the full research ledger remains available in the methods panel for analysis. This is a teaching interaction, not an access-control system.
 
