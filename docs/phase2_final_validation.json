@@ -1,0 +1,16 @@
+{
+  "passed": true,
+  "scientific_tests": 30,
+  "scientific_seconds": 8.14,
+  "browser_stats": {
+    "startTime": "2026-12-09T19:38:34.124Z",
+    "duration": 27522.955,
+    "expected": 11,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "protected_inputs": 71,
+  "independent_comparisons": 4680,
+  "model_refits": 0
+}

@@ -1,5 +1,7 @@
 # MacroSignal: proposed storytelling structure
 
+**Status: Phases 0 and 1 were reviewed and approved by Gabai on 9 December 2026. That review is complete.** This document preserves the analytical planning snapshot. Its future-tense implementation descriptions refer to that earlier stage. The subsequent approved brief opens with April 2020; the implemented application, revised report and ten-slide presentation are documented in [the delivery journal](../../docs/phase2_delivery_journal.md).
+
 This is a proposal for review, not a redesigned deck. It preserves the frozen experiment and uses the verified Phase II findings. The ten-slide total includes the opening slide. Estimated speaking and demonstration time is **570 seconds (9 minutes 30 seconds)**, leaving 30 seconds for transitions within the course's ten-minute limit. Timing has not been rehearsed or recorded.
 
 ## Narrative
@@ -69,4 +71,4 @@ Preserve MacroSignal's colors and visual identity. Give each slide one central m
 
 Do not describe the best retrospective domain as a validated future winner, count small gains as significant, equate origin periods with pure economic regimes, call the study real-time, infer causality from PCA weights or network edges, or treat error-based omissions as cleaned primary data. High errors are findings to explain, not observations to hide.
 
-The required next step is review of these findings and this outline. Frontend development, a new deck, a new timed script, and narrative report changes remain outside this completed round.
+The Phases 0 and 1 review is complete. The subsequent approved implementation is documented in the delivery journal; this outline remains the historical planning record.

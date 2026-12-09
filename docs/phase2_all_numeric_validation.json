@@ -1,0 +1,58 @@
+{
+  "passed": true,
+  "stage": "all",
+  "protected_hashes": 71,
+  "independent_comparison_rows": 4680,
+  "claims": {
+    "counts": {
+      "rmse": {
+        "ar": 48,
+        "zero": 32,
+        "both": 8
+      },
+      "mae": {
+        "ar": 34,
+        "zero": 50,
+        "both": 15
+      }
+    },
+    "period_sign_switches": 89,
+    "labor_unemployment_h12": {
+      "mae": 1.1775582352225502,
+      "zero_mae": 1.2122171945701357,
+      "rmse": 2.8349131543394144,
+      "zero_rmse": 2.0247451099289004,
+      "mae_skill_zero": 2.8591377438657695,
+      "rmse_skill_zero": -40.01333503351261
+    },
+    "april_2020": {
+      "origin_rate": 14.8,
+      "predicted_change": 23.635525277314095,
+      "realized_change": -8.700000000000001,
+      "predicted_rate": 38.4355252773141,
+      "realized_rate": 6.1,
+      "absolute_error": 32.3355252773141,
+      "sse_share_pct": 58.869188425414436
+    }
+  },
+  "model_refits": 0,
+  "native_charts_verified": 4,
+  "native_heatmap_cells_verified": 32,
+  "slide_count": 10,
+  "estimated_seconds": 570,
+  "early_outcome_reveal": false,
+  "report_pages": 15,
+  "report_tables_verified": [
+    "36 absolute RMSE losses",
+    "8 CPI gains",
+    "8 reversal skills",
+    "8 period skills",
+    "18 CPI episode values"
+  ],
+  "artifact_sha256": {
+    "MacroSignal_Presentation.pptx": "5143261593b1beaec94f08b242ff735448ee1bc8b0255f32c0365f07eefe0046",
+    "MacroSignal_Report.pdf": "7f0d26e6527c88d42ce3ca1e59885245b33506531b939972649c950b40217363",
+    "MacroSignal_Slides.pdf": "c7119f442bd2d534ff9106f32ca6dc641ccda7e964e02554c3886bba32d11887",
+    "presentation_script.md": "36501bbfa8445efd116eff5065a86b6274127d971b3c5cf009936c99a310557b"
+  }
+}

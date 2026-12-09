@@ -1,5 +1,7 @@
 # MacroSignal: Phase II analytical findings
 
+**Status: Phases 0 and 1 were reviewed and approved by Gabai on 9 December 2026. That review is complete.** This document preserves the analytical planning snapshot. Its future-tense implementation descriptions refer to that earlier stage. The subsequent approved brief opens with April 2020; the implemented application, revised report and ten-slide presentation are documented in [the delivery journal](../../docs/phase2_delivery_journal.md).
+
 9 December 2026 · Saved-forecast investigation · Phases 0 and 1
 
 **Research question:** Does more economic information improve forecasts, and under what conditions?

@@ -1,0 +1,16 @@
+{
+  "passed": true,
+  "scientific_and_phase2_tests": 30,
+  "browser_tests": 10,
+  "control_combinations_sampled": 360,
+  "followup_mobile_tests": 1,
+  "viewport_widths": [
+    1440,
+    390
+  ],
+  "protected_inputs": 71,
+  "initial_failure": "Network child grid minimum width caused mobile overflow; fixed and retested.",
+  "screenshots": "report/screenshots/phase2",
+  "promoted_after_validation": true,
+  "model_refits": 0
+}

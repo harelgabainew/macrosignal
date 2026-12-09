@@ -1,0 +1,17 @@
+{
+  "github_repository": "https://github.com/harelgabainew/macrosignal",
+  "run_id": "macrosignal-202611-v1",
+  "source_frontend": "frontend/ in the research repository",
+  "research_json_sha256": "a68b82deacf8c57307b3bfeb27b24ef1cefff376746764496846cc16b3d2cf23",
+  "phase2_json_sha256": "de6f4d380cc0891344941b1d2a34205e4a058328ffa9b784f0df43c412434b71",
+  "verification": {
+    "passed": true,
+    "exact_file_parity": {
+      "src": 6,
+      "dist": 6443,
+      "public/data": 6438
+    },
+    "browser_tests_passed": 11,
+    "model_refits": 0
+  }
+}

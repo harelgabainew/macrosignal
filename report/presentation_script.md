@@ -1,63 +1,65 @@
-# MacroSignal presentation script
+# When More Information Isn't Enough
 
-Planned duration: 10 minutes including demonstration pauses. Timings are an estimate, not a claimed recorded rehearsal. Deliver live or record narration in PowerPoint; no recording is fabricated.
+MacroSignal: Mapping Economic Predictive Information Across Time
 
-## Slide 1 (45 seconds)
+Estimated duration: **9 minutes 30 seconds (570 seconds)** including interaction and pauses. This is a timing plan, not a measured rehearsal or recording. Ten slides total. Slide 9 contains a static demo fallback.
 
-This project begins with a simple question: when we add more information about the economy, do our forecasts actually improve? I compare eight economic domains across three outcomes and four horizons. The contribution is both an empirical comparison and an interactive research tool. The results are deliberately mixed. Some information helps relative to a fixed autoregressive model, but the simplest zero-change forecast is a demanding competitor for production and unemployment. I will show how the data and validation support that conclusion, then use the application to inspect a specific failure.
+## Slide 1 · 0:00–0:40 (40 seconds)
 
-Sources: Project briefs; report executive summary
+Imagine standing at April 2020 with unemployment at fourteen point eight percent. Would you predict another large increase, or a recovery? Keep your answer in mind. The labor-factor model in this study predicts an additional twenty-three point six percentage points over twelve months. That is an extraordinary forecast. Before I reveal the outcome, I want to explain where the prediction came from and what a fair comparison says about it. MacroSignal asks when more information about the economy actually reduces future forecast error. This is a revised-data historical experiment, not a reconstruction of the information available to a live analyst.
 
-## Slide 2 (55 seconds)
+Sources: Frozen scored ledger: UNRATE, h=12, origin=2020-04, domain_2. Origin 14.8; prediction 23.635525277314095 pp.
 
-FRED-MD supplies a documented macroeconomic panel. The downloaded vintage contains 126 series and 814 monthly observations. All identifiers, groups and transformation codes reconcile with the official appendix. I screen predictor coverage only in 1980 through 1998, before development. One series, ACOGNO, fails the coverage rule. Removing the exact outcome leaves 124 predictor candidates for each target. The raw data contain missing observations, so I preserve those gaps rather than interpolate. This is a revised-data study: it does not reconstruct the publication calendar or the values an analyst would actually have known at each historical date.
+## Slide 2 · 0:40–1:20 (40 seconds)
 
-Sources: https://www.stlouisfed.org/research/economists/mccracken/fred-databases; data/processed/raw_audit.json; data/processed/series_catalog.csv
+The information comes from one pinned FRED-MD snapshot. Its 126 indicators cover production, labor, housing, spending and orders, money, interest and exchange rates, prices, and stocks. The group definitions come from the official metadata. I forecast production, consumer prices and unemployment over one, three, six and twelve months. Production and prices use cumulative log changes. Unemployment uses percentage-point changes. These are horizon totals rather than the monthly rate at the endpoint. The connections here describe candidate predictive comparisons. They do not imply that one domain causes the outcome.
 
-## Slide 3 (50 seconds)
+Sources: data/processed/series_catalog.csv; src/macrosignal/transforms.py; https://www.stlouisfed.org/research/economists/mccracken/fred-databases
 
-The target is the total change over the selected horizon. Production and CPI use one hundred times the natural log of the endpoint-to-origin ratio. Unemployment uses a change in percentage points. These units must stay separate. A twelve-month CPI log change is close to ordinary percentage inflation, but is not identical. Every horizon has a separate regression, so the four forecasts do not form a monthly trajectory. The dashboard converts each predicted change back into an index level or unemployment rate for interpretation, and plots that endpoint without inventing the months in between.
+## Slide 3 · 1:20–2:20 (60 seconds)
 
-Sources: src/macrosignal/transforms.py; report/MacroSignal_Report.pdf, section 1; https://fred.stlouisfed.org/series/INDPRO; https://fred.stlouisfed.org/series/CPIAUCSL; https://fred.stlouisfed.org/series/UNRATE
+Many economic predictors move together. PCA compresses their standardized variation into a few components. For a domain model I add one component. Global3 adds three components from the broad panel. Every fitted model retains the same history block: the current one-month target change and five earlier changes, with an intercept. The equation predicts the future cumulative change directly, separately at each horizon. The autoregressive benchmark removes the factor term. Zero change predicts no change at all. Fixed Global1 and joint-eight models provide further context. Means, scales, missing-value replacements and PCA all come from the permitted training slice. The crucial distinction is that PCA maximizes predictor variance. A component can explain the panel beautifully and still fail to improve the target forecast. This is factor-augmented direct regression, not a state-space dynamic factor model.
 
-## Slide 4 (60 seconds)
+Sources: config/experiment.yaml; src/macrosignal/factors.py; src/macrosignal/models.py; https://doi.org/10.1198/016214502388618960
 
-The method first applies the seven official predictor transformations. Within each fold it estimates means and scales, replaces missing predictors with their training means, and applies full singular-value decomposition. The global specification uses three principal components, while each domain uses one. All regressions retain the same current monthly target change and five previous changes, plus an intercept. The AR benchmark uses only that history. Global1 and joint8 are fixed secondary comparisons included after development established that runtime was small. None is selected by test performance. PCA maximizes explained predictor variance, so a visually strong factor can still add no predictive value.
+## Slide 4 · 2:20–3:15 (55 seconds)
 
-Sources: src/macrosignal/factors.py; src/macrosignal/models.py; report/MacroSignal_Report.pdf; artifacts/macrosignal-202611-v1/metrics.csv; artifacts/forecast_freeze.json; https://doi.org/10.1198/016214502388618960; https://doi.org/10.1198/073500102317351921
+Chronological alignment is the main safeguard. Screening uses an initial history before development. Development forecasts end in 2005, and their outcomes mature before testing starts in 2007. At each test origin, a training anchor is eligible only when its full horizon has ended. Scaling and PCA also stop at the origin minus the horizon. The model then projects the origin's predictors using that recorded transform. All thirteen specifications use the same 221 test origins per task, giving 34,476 scored forecasts. Five coverage exclusions leave the last common origin in August 2025. No forecast is removed because its error is large. Future-mutation tests and independent metric checks support the implementation. These controls avoid look-ahead within the pinned snapshot, but revised historical values and missing release calendars still prevent a real-time interpretation.
 
-## Slide 5 (65 seconds)
+Sources: artifacts/forecast_freeze.json; analysis/phase2/input_hashes.json; tests/test_leakage.py; artifacts/macrosignal-202611-v1/run_manifest.json
 
-The key safeguard is outcome maturity. A twelve-month training label anchored six months before the origin would still end in the future, so it is excluded. I restrict training anchors and PCA fitting to the origin minus the horizon. Forecasts are saved and hashed before actuals are attached. Future-mutation tests confirm that later data cannot change an earlier prediction. Development ends in 2005, with its outcomes maturing before the test begins in 2007. Missingness rules exclude five dates from the nominal test window, leaving 221 common origins. The full run produces 34,476 test forecasts and 156 latest projections, with no numerical fit failures.
+## Slide 5 · 3:15–4:20 (65 seconds)
 
-Sources: artifacts/forecast_freeze.json; artifacts/macrosignal-202611-v1/run_manifest.json; tests/test_leakage.py; data/processed/origin_eligibility.csv
+This map keeps all eight domains and all four horizons visible for CPI. The stock factor adds about two point four six percent RMSE skill at one month, but its twelve-month skill is negative. Prices show a different horizon pattern. No CPI domain stays positive at all four horizons. The broader study also resists a simple horizon story: positive-domain counts for production are five, five, three and three, while unemployment has six, eight, five and five against AR. Global3 beats every individual domain for unemployment at three, six and twelve months, yet still loses to zero change. Global1, Global3 and joint-eight each beat both baselines in zero of twelve full-test RMSE tasks. These results describe the tested specifications. They do not establish that a domain has no economic information, or that a higher-ranked domain will win later.
 
-## Slide 6 (65 seconds)
+Sources: analysis/phase2/tables/horizon_patterns.csv; analysis/phase2/tables/global_domain_comparison.csv; artifacts/macrosignal-202611-v1/scored_forecasts.csv; analysis/phase2/tables/comparisons.csv
 
-Here is the actual production atlas. The color scale is centered on zero, and negative skill remains visible. Stock-market factors offer small gains across all four horizons. The labor factor performs worse throughout, including a 28.6 percent increase in RMSE at one month. Across all three target atlases, exactly 48 of the 96 domain comparisons are positive. That count does not establish statistical significance, and the largest positive domain result is only 6.93 percent for one-month unemployment using consumption, orders and inventories. The full report and application retain every cell. These are descriptive comparisons, not a rule for choosing a future winner.
+## Slide 6 · 4:20–5:30 (70 seconds)
 
-Sources: artifacts/macrosignal-202611-v1/metrics.csv, period=all, model_id=domain_1..domain_8; report/MacroSignal_Report.pdf, sections 5–7
+Now change only the comparator. There are 96 domain comparisons: eight domains, three targets and four horizons. Forty-eight have lower RMSE than the fixed AR specification. Thirty-two beat zero change. Only eight beat both. The both-baseline comparator is the smaller aggregate loss of AR and zero on the same target, horizon and evaluation period. It never picks a different winner for each observation. It is also a retrospective comparison, not a baseline-selection method available in advance. All eight remaining RMSE gains concern CPI, and seven are below one percent. The largest is the one-month stock-factor result we just saw. For production and unemployment, zero change beats every domain model on full-test RMSE. Small positive cells therefore need their comparator, loss function and sample attached. They are not statistical significance findings or a validated recommendation.
 
-## Slide 7 (65 seconds)
+Sources: analysis/phase2/tables/benchmark_counts.csv; analysis/phase2/tables/rmse_both_winners.csv; Independent count: comparison rows with metric=rmse, period=all, domain models, skill_pct>0.
 
-Broad factors improve unemployment relative to AR at every horizon, but they worsen production and CPI at every horizon. The CPI result also reverses the gains observed in development. This highlights why the development result cannot substitute for held-out testing. The more serious qualification is the zero-change benchmark. It beats AR on all production and unemployment horizons, with larger full-period gains than the factor models. Global1 and joint8 do not provide a general solution. My conclusion is therefore narrower than saying that broad economic information forecasts unemployment well. It sometimes repairs part of the fixed AR model’s error, while a simpler benchmark still performs better.
+## Slide 7 · 5:30–6:35 (65 seconds)
 
-Sources: artifacts/macrosignal-202611-v1/metrics.csv, period=all; global3 and zero; artifacts/development-final/metrics.csv
+The loss function changes the answer too. For twelve-month unemployment, the labor model has MAE of about one point one seven eight percentage points, compared with one point two one two for zero change. That is a two point eight six percent improvement. But the same forecasts have RMSE of two point eight three five, compared with two point zero two five. That is forty percent worse. MAE averages absolute errors. RMSE squares errors before averaging, so large misses carry more weight. Five of the twelve tasks change their top-ranked model between these losses. Four have a domain model winning MAE and zero change winning RMSE. Lower average absolute loss does not prove a model wins on most months. To understand the reversal, we need the individual errors. Let us return to the forecast from the beginning.
 
-## Slide 8 (65 seconds)
+Sources: analysis/phase2/tables/metric_reversals.csv; analysis/phase2/tables/metric_rankings.csv; artifacts/macrosignal-202611-v1/scored_forecasts.csv; analysis/phase2/tables/comparisons.csv
 
-This is one recorded failure, selected after evaluation to explain the model’s behavior rather than to define a new scoring sample. At the April 2020 origin, the AR model forecasts a further 22 log-point production decline over the next year. The realized change is instead a 15.3 log-point increase, so the error is more than 37 log points. Adding the stock-market factor barely changes the prediction. The target-history model extrapolates an exceptional contraction poorly. The unemployment replay shows a related problem. No crisis month is removed and no prediction is clipped. These examples help explain why aggregate performance depends strongly on the benchmark and period.
+## Slide 8 · 6:35–7:40 (65 seconds)
 
-Sources: artifacts/macrosignal-202611-v1/scored_forecasts.csv, target=INDPRO, horizon=12, origin=2020-04; report/MacroSignal_Report.pdf, section 8
+Unemployment fell by eight point seven percentage points, to six point one percent. The labor model predicted a rise of twenty-three point six three five five points, implying a rate of thirty-eight point four three five five percent. Its absolute error is thirty-two point three three five five percentage points. That single origin contributes fifty-eight point eight seven percent of the model's total squared error across 221 origins. Other months partly offset its disadvantage relative to zero. If I removed April 2020 alone, the labor model's zero-relative RMSE skill would turn positive, at about six point two percent. That is a retrospective influence calculation, not a correction. The primary full-sample score stays minus forty point zero one percent. The example explains error concentration without identifying a causal economic mechanism, and it remains in every main result.
 
-## Slide 9 (80 seconds)
+Sources: analysis/phase2/tables/metric_error_contributions.csv; analysis/phase2/tables/influence_sensitivity.csv; scenario=omit_2020_04_origin; Frozen ledger: UNRATE, h=12, origin=2020-04, domain_2
 
-For the demonstration, I start on industrial production at twelve months and choose the stock-market domain. Its modest positive atlas cell must be read beside zero change. Then I open historical replay at April 2020. The prediction is visible before the actual outcome. Revealing the endpoint exposes the large missed reversal. Next I open the factor inspector: its fit ends April 2019, exactly twelve months before the origin, and its history uses that same recorded transform. Finally, the latest origin is September 2026. The one-month projection already ends within the snapshot, whereas the longer endpoints extend beyond it. The app labels that distinction and leaves all latest outcomes unscored.
+## Slide 9 · 7:40–8:45 (65 seconds)
 
-Sources: report/screenshots/replay-desktop.png; frontend/src/App.tsx; frontend/tests/app.spec.ts; README.md
+I will use the application to follow the evidence. From Discoveries, open the benchmark result, switch the loss function, then select a domain-to-target connection in the network. The evidence panel carries those controls into the factor inspector or laboratory. In the laboratory, selected, AR and zero forecasts remain visible together. Rolling performance distinguishes the last forecast origin from the first date its endpoints have matured. Neither chart reconstructs historical vintages. For the period comparison, select Global3 unemployment at twelve months. In 2020 and 2021 it improves on AR by fifteen point five nine percent, yet loses to both by sixty point four five percent. The chart on this slide preserves the demonstration if the app cannot be shown. End by reopening April 2020 and revealing the actual. The full score never changes.
 
-## Slide 10 (50 seconds)
+Sources: frontend/src/Experience.tsx; analysis/phase2/tables/comparisons.csv; Global3 UNRATE h=12 RMSE by period; Static fallback: this native chart and report/demo_fallback.html. Allow approximately 20 seconds of interaction within this slot.
 
-The answer is conditional. Some domains add information relative to this AR model, but the gains are modest, inconsistent and sensitive to the comparator. The study does not establish causal mechanisms or a generally superior forecasting system. Empirical intervals also under-cover some tasks, and the period comparisons change substantially. A sensible next study would reconstruct real-time vintages and publication delays and compare robust or adaptive benchmarks under a new prespecified evaluation. I would not tune those choices on this test and call the result a fresh validation. The present contribution is a reproducible analysis and an application that makes the evidence, including its failures, easy to inspect.
+## Slide 10 · 8:45–9:30 (45 seconds)
 
-Sources: report/MacroSignal_Report.pdf, conclusions; AI acknowledgement: OpenAI Codex assisted new implementation, tests, graphics and drafting. Calculations were verified against saved forecasts. The implementation and analysis were developed for this course.
+The answer to the research question is conditional. Some domains reduce loss for particular targets and horizons, but the benchmark, metric and historical period all matter. Eighty-nine of ninety-six domain comparisons change the sign of AR-relative RMSE skill across the four periods. None beats both baselines in every period. Revised observations, unmodeled publication delays, overlapping outcomes and multiple comparisons limit the conclusions. The project therefore establishes an inspectable empirical comparison, not a durable winning model. Its practical value is making weak improvements and concentrated failures visible. A future study could test historical vintages and adaptive baselines under a new evaluation, rather than tuning this completed test. The frozen negative results remain part of the contribution.
+
+Sources: analysis/phase2/tables/period_stability.csv; AI acknowledgment: OpenAI Codex assisted implementation, tests, graphics and drafting. No previously submitted analysis was reused.

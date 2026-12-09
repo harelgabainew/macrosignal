@@ -7,3 +7,5 @@
 data/** -text
 artifacts/** -text
 docs/*.json -text
+# Generated figure XML is retained byte for byte and reviewed visually.
+report/figures/phase2/*.svg -text -diff

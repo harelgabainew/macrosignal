@@ -2,7 +2,7 @@
 
 Start with [FINDINGS.html](FINDINGS.html), the offline reading copy with embedded figures. Editable source: [FINDINGS.md](FINDINGS.md). Read the [story proposal](STORYTELLING_PLAN.html) after the findings.
 
-This folder contains **Phases 0 and 1 only**. The saved experiment is unchanged. The current final report, presentation and submission ZIP received narrowly scoped privacy wording edits after candidate validation. The new analytical findings remain separate for review. No redesigned frontend, presentation or narrative report has been produced.
+This folder preserves the **Phases 0 and 1 analytical record**, reviewed and approved by Gabai on 9 December 2026. That review is complete. Its verified tables now support the implemented Phase II application, report and presentation; see the [delivery journal](../../docs/phase2_delivery_journal.md). The saved experiment and derived measurements remain unchanged. The original story outline is retained as the approved planning snapshot; the subsequent brief moved the April 2020 question to the opening slide.
 
 ## Contents
 
@@ -32,6 +32,6 @@ For a fresh clone, create the environment using the root README and substitute i
 
 The review ZIP contains this folder, not a duplicate of the frozen source data or Python environment. Rerunning requires the existing project or the complete course submission. Viewing the HTML findings requires no server, dependencies or external network access. CSV links use files bundled beside the reading copies.
 
-Administrative privacy evidence and preserved originals are in the sibling `final project/phase2_private_audit` directory, outside the coursework archive and repository. Historical commits and the old GitHub release were not rewritten or deleted. The repository is private again.
+Historical commits, old releases and the original review bundle remain preserved. The research repository is public at the user's request. Administrative audit material is excluded from the coursework package.
 
 The analysis is retrospective. Both-baseline comparisons choose the lower aggregate loss after evaluation, and influence omissions are diagnostics only. Origin-period labels do not describe pure endpoint regimes. Revised data and unmodeled release lags remain limitations.

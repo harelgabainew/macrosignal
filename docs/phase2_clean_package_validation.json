@@ -1,0 +1,29 @@
+{
+  "passed": true,
+  "candidate_archive_sha256": "1d6859061c961716b4748893fb7c50f7d77a2f22940b58caa24787f3ae5aacae",
+  "all_13147_member_hashes_verified": true,
+  "protected_inputs": 71,
+  "scientific_tests": 30,
+  "scientific_seconds": 9.11,
+  "browser_stats": {
+    "startTime": "2026-12-09T19:45:28.244Z",
+    "duration": 26393.255,
+    "expected": 11,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "network_edges_selected_and_verified": 24,
+  "independent_comparisons": 4680,
+  "server": "Python 3.13 standard library with -S, disabling site packages",
+  "browser": "Microsoft Edge via Playwright",
+  "viewports": [
+    1440,
+    390
+  ],
+  "external_network_blocked_for_offline_tests": true,
+  "personal_account_required": false,
+  "model_refits": 0,
+  "scientific_dependency_environment": "Existing pinned environment; tests loaded the freshly extracted source",
+  "note": "Final archive adds current documentation, test coverage and receipts. Scientific inputs, app build and delivered PDF/PPTX remain byte-identical to the tested extraction."
+}

@@ -1,6 +1,19 @@
 # Validation evidence
 
-Validation was performed on 9 December 2026. The recorded checks distinguish the scientific calculation, presentation of those calculations and application behavior.
+Validation was performed on 9 December 2026. The current Phase II delivery is supported by the following receipts. The earlier clean-refit evidence below remains historical evidence for the unchanged scientific run.
+
+| Current Phase II check | Observed result | Receipt |
+|---|---|---|
+| Scientific and analysis suites | 30 passed in 8.14 seconds; no model refits | `phase2_final_validation.json` |
+| Complete final browser suite | 11 passed in 27.5 seconds, zero skipped, flaky or failed; includes standalone fallback | `phase2_final_validation.json` |
+| Independent ledger checks | All 4,680 comparison rows, 71 protected hashes, four native slide charts, 32 heatmap cells and important report tables | `phase2_all_numeric_validation.json` |
+| Presentation and visual review | 10 editable slides, four native charts, two tables, four embedded workbooks; every slide inspected | `phase2_presentation_validation.json` |
+| Report visual review | 15 pages; every page inspected, figure aspect ratios and formula superscript repaired | `phase2_report_visual_validation.json` |
+| Account-free package launch | Fresh extraction: 30 scientific tests in 9.11 seconds, 11 browser tests in 26.4 seconds; standard-library server with site packages disabled | `phase2_clean_package_validation.json` and submission `package_receipt.json` |
+
+The final app tests exercise 360 task/metric/comparator/period selections, all 24 network edges, keyboard navigation, linked controls, exact factor fits, maturity timing, concealed replay exports, favorable CPI presets and six mobile views. External network traffic is blocked for offline tests. The static fallback also opens directly as a file on desktop and mobile with all seven embedded images loaded.
+
+## Preserved original validation
 
 | Layer | Observed result | Receipt |
 |---|---|---|
@@ -19,4 +32,4 @@ The final bundle tests cover both valid states and methodological failure fixtur
 
 During validation, infrastructure checks exposed an empty development rolling CSV, JSON-null versus CSV-missing representations, a Windows console encoding issue, and presentation-helper configuration requirements. These were corrected in verification/export utilities. No research prediction, frozen model choice or source data was changed to make validation pass. The Vite build's empty React chunk and terminal-color messages are harmless tooling warnings; the resulting application passed its acceptance tests.
 
-See the package manifest for each delivered file's hash and the package receipt for a complete ZIP integrity check. No student review, graded outcome, live presentation or Canvas upload is inferred from these technical checks.
+See the package manifest for each delivered file's hash and the package receipt for a complete ZIP integrity check. Phases 0 and 1 were reviewed and approved. Technical checks establish neither a graded outcome nor a live presentation or Canvas upload.

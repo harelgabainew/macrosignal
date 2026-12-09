@@ -1,0 +1,28 @@
+{
+  "passed": true,
+  "pages": 15,
+  "rendered_pages": 15,
+  "visually_inspected_pages": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15
+  ],
+  "repairs": [
+    "Mathematical transpose superscript",
+    "Figure numbering",
+    "Preserved figure aspect ratios"
+  ],
+  "sha256": "7f0d26e6527c88d42ce3ca1e59885245b33506531b939972649c950b40217363"
+}
