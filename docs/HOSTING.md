@@ -1,6 +1,6 @@
 # Repository and OpenAI Sites hosting
 
-The final-refinement application is delivered through the GitHub source and self-contained submission archive. The owner-only Site described below remains the earlier Phase II deployment; it has not been republished as part of submission preparation. Use the archive for the current account-free demonstration.
+The owner-only Site now serves the final-refinement frontend matching research commit `f5ba6ea48da1aa98a347d45f612c78cba554af2e`. Publication succeeded on 10 December 2026 (Asia/Jerusalem); the exact hosting build passed all 17 browser tests, and all 6,426 encoded factor-file hashes were reverified. Current deployment identifiers are in `site_deployment.json`. The v2.1.0 submission archive remains unchanged; its readiness text records the hosting state at that earlier submission snapshot. Use that archive for an account-free demonstration.
 
 The research repository is **https://github.com/harelgabainew/macrosignal**, confirmed public at the user's request on 9 December 2026. The `master` branch retains the original pre-test commit and subsequent validated implementation. The README includes the extra export/build steps needed after a Git clone; the submission ZIP already includes those generated files.
 
