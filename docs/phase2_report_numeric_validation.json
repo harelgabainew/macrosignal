@@ -45,9 +45,9 @@
     "18 CPI episode values"
   ],
   "artifact_sha256": {
-    "MacroSignal_Presentation.pptx": "5143261593b1beaec94f08b242ff735448ee1bc8b0255f32c0365f07eefe0046",
-    "MacroSignal_Report.pdf": "7f0d26e6527c88d42ce3ca1e59885245b33506531b939972649c950b40217363",
-    "MacroSignal_Slides.pdf": "c7119f442bd2d534ff9106f32ca6dc641ccda7e964e02554c3886bba32d11887",
-    "presentation_script.md": "36501bbfa8445efd116eff5065a86b6274127d971b3c5cf009936c99a310557b"
+    "MacroSignal_Presentation.pptx": "9f9b1902672ac53e82f137e891864e97b36d54f1d6774da2b7ff5afd8235f18c",
+    "MacroSignal_Report.pdf": "b3f217203165f2de992680ab2c69aadee71755f97ee20efef385932e31915cf1",
+    "MacroSignal_Slides.pdf": "66abcdb1b3350eb8b5341fb76e19a62498545ea309a6351dd96df2323eb2c9b3",
+    "presentation_script.md": "d8c413f8ee7ac9ccca5feaf4ee47eb705df0099c5bb844d70d444f352eec24e1"
   }
 }

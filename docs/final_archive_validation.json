@@ -1,0 +1,28 @@
+{
+  "passed": true,
+  "archive_bytes": 103271249,
+  "archive_sha256": "c50ae2a0eeb5b90e3d17804320b5f4356396d2c40e5a77ac899bfab64ebd26ce",
+  "files": 6766,
+  "all_member_hashes_verified_after_extraction": true,
+  "protected_inputs": 71,
+  "frozen_code_hashes_verified": true,
+  "reproduction_code_matches_successful_fresh_run": true,
+  "static_data_stored_once": true,
+  "scientific_tests": {
+    "passed": 30,
+    "seconds": 6.91,
+    "environment": "Previously fresh Python 3.13.5 environment, against final extracted source."
+  },
+  "browser_tests": {
+    "passed": 17,
+    "seconds": 34.65,
+    "skipped": 0,
+    "flaky": 0,
+    "failed": 0,
+    "server": "Python -S standard-library HTTP server; external requests blocked in offline checks."
+  },
+  "extraction_method": "Complete prior candidate extraction; the only two changed demo files extracted from final ZIP; all final file hashes reverified.",
+  "independent_comparison_rows_verified": 4680,
+  "report_pages": 15,
+  "presentation_slides": 10
+}

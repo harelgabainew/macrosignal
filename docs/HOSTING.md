@@ -1,5 +1,7 @@
 # Repository and OpenAI Sites hosting
 
+The final-refinement application is delivered through the GitHub source and self-contained submission archive. The owner-only Site described below remains the earlier Phase II deployment; it has not been republished as part of submission preparation. Use the archive for the current account-free demonstration.
+
 The research repository is **https://github.com/harelgabainew/macrosignal**, confirmed public at the user's request on 9 December 2026. The `master` branch retains the original pre-test commit and subsequent validated implementation. The README includes the extra export/build steps needed after a Git clone; the submission ZIP already includes those generated files.
 
 The website is published at **https://macrosignal.harel-gabai-7431.chatgpt.site** through OpenAI Sites, project `appgprj_6b1995fc82108191bdff5305733344e8`. The native deployment reported **succeeded** on 9 December 2026. Its audience is owner-only; sign in with the owning ChatGPT account. The exact version, deployment ID and source commit are recorded in `docs/site_deployment.json`.

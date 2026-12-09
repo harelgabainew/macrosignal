@@ -1,0 +1,195 @@
+{
+  "passed": true,
+  "tests": 17,
+  "stats": {
+    "startTime": "2026-12-09T20:56:29.554Z",
+    "duration": 35254.438,
+    "expected": 17,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "cases": [
+    {
+      "name": "all outcomes and horizons match actual metrics; signs, period and exports work",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "duration_ms": 1449
+        }
+      ]
+    },
+    {
+      "name": "lab and replay keep forecasts fixed and conceal outcomes; latest remains unscored",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "duration_ms": 1223
+        }
+      ]
+    },
+    {
+      "name": "inspector uses the selected exact fit and component, with honest no-factor states",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "duration_ms": 916
+        }
+      ]
+    },
+    {
+      "name": "narrow layout stays within viewport and operates without external network",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "duration_ms": 870
+        }
+      ]
+    },
+    {
+      "name": "short slide-nine demonstration and static fallback agree with saved evidence",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "duration_ms": 896
+        }
+      ]
+    },
+    {
+      "name": "static fallback opens without a server or external requests on desktop and mobile",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "duration_ms": 346
+        }
+      ]
+    },
+    {
+      "name": "discoveries populate complete evidence states",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "duration_ms": 973
+        }
+      ]
+    },
+    {
+      "name": "all task controls and period losses match approved tables; export follows selection",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "duration_ms": 15290
+        }
+      ]
+    },
+    {
+      "name": "network supports edge selection, controls, keyboard and linked views",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "duration_ms": 1335
+        }
+      ]
+    },
+    {
+      "name": "rolling uses mature outcomes and displays distinct retrospective dating",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "duration_ms": 685
+        }
+      ]
+    },
+    {
+      "name": "central replay hides outcome and influence until reveal; CPI examples are qualified",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "duration_ms": 976
+        }
+      ]
+    },
+    {
+      "name": "complete mobile demo works with external network blocked",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "duration_ms": 1329
+        }
+      ]
+    },
+    {
+      "name": "better-baseline interpretation distinguishes mixed, positive and nearly equal results",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "duration_ms": 656
+        }
+      ]
+    },
+    {
+      "name": "neutral discoveries prioritize the question and use measured mini charts",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "duration_ms": 450
+        }
+      ]
+    },
+    {
+      "name": "context controls preserve shared selections and repeated replay restarts conceal outcomes",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "duration_ms": 1019
+        }
+      ]
+    },
+    {
+      "name": "six views remain readable and functional on desktop laptop and mobile",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "duration_ms": 4156
+        }
+      ]
+    },
+    {
+      "name": "lossless hosted history encoding preserves inspector evidence and exports",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "duration_ms": 809
+        }
+      ]
+    }
+  ],
+  "served_from_extracted_candidate": true,
+  "server": "python -S scripts/serve.py --port 4175",
+  "test_driver": "Existing external Playwright installation using Microsoft Edge; no Node or site packages used by the app server.",
+  "corrected_fallback_tested": true,
+  "offline_checks": "All six views at desktop, laptop and mobile with non-local requests blocked; standalone fallback blocks every HTTP(S) request.",
+  "source_assets": {
+    "frontend/dist/assets/charts-BCvv44rE.js": "3e8d88670256182760292992603f10a2f2611e51f9887002208545a8c3fb2084",
+    "frontend/dist/assets/index-BNYBO_xb.css": "4630a72901b77f86ca30ba4644425ee18cacd909820ed42d78c36846bde2e9fe",
+    "frontend/dist/assets/index-D68QoYHm.js": "fc923f1c0b7b43ffd8b7a20a8709caa6e5939c93c035ba86e5f7119808f4764c",
+    "frontend/dist/assets/react-l0sNRNKZ.js": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+  }
+}

@@ -8,7 +8,7 @@ from reportlab.lib.styles import getSampleStyleSheet,ParagraphStyle
 from reportlab.pdfbase import pdfmetrics
 from reportlab.pdfbase.ttfonts import TTFont
 from macrosignal.common import ROOT,GROUPS,TARGETS
-run=ROOT/'artifacts/macrosignal-202611-v1';out=ROOT/'tmp/phase2-delivery';fig=out/'figures'
+run=ROOT/'artifacts/macrosignal-202611-v1';out=ROOT/'tmp/final-delivery';fig=out/'figures'
 import shutil
 out.mkdir(parents=True,exist_ok=True)
 shutil.copytree(ROOT/'report/figures',fig,dirs_exist_ok=True)
@@ -105,7 +105,7 @@ p('The held-out run contains 26,520 core predictions and 7,956 context-model pre
 p('For error e = actual − predicted, RMSE = sqrt(mean(e²)), MAE = mean(|e|), and bias = mean(e). For either loss L, skill = 100 × (1 − L_model/L_benchmark). Positive skill means lower selected loss. AR, zero and both-baseline results are reported separately. Signed changes make MAPE inappropriate. Raw errors in different target units are never averaged together.')
 table(['Outcome','Horizon','AR RMSE','Global3 RMSE','Zero RMSE'],[[TARGETS[t]['name'],h,f'{metric(t,h,"ar").rmse:.3f}',f'{metric(t,h,"global3").rmse:.3f}',f'{metric(t,h,"zero").rmse:.3f}'] for t in TARGETS for h in [1,3,6,12]],[170,55,90,90,90])
 p('Table 1. Full matched test, n=221 per cell. Production and CPI use cumulative log points; unemployment uses percentage points. Smaller is better. Complete MAE, bias, denominators, period dates and all model comparisons are available in metrics.csv.','CaptionText')
-p('The simple benchmark is consequential: zero change beats AR in all eight production/unemployment tasks and loses in all four CPI tasks. A positive atlas cell only demonstrates improvement over the fixed AR specification, not superiority over every reasonable benchmark.')
+p('Zero change beats AR in all eight production/unemployment tasks and loses in all four CPI tasks. Positive skill against both means beating both baselines. Negative skill means losing to the better baseline, not necessarily both.')
 
 
 phase=ROOT/'analysis/phase2';comparisons=pd.read_csv(phase/'tables/comparisons.csv')
@@ -117,7 +117,7 @@ image('phase2/benchmark_sensitivity.png',width=495,height=215,caption='Figure 2.
 p('Against AR, 48/96 domain comparisons reduce full-test RMSE. Against zero, 32/96 do. Against the lower aggregate loss of both, only 8/96 do. All eight concern CPI. Seven gains are below 1%, and the maximum is the one-month stock factor at 2.46%. Zero change outperforms every domain model for production and unemployment on full-test RMSE.')
 winners=pd.read_csv(phase/'tables/rmse_both_winners.csv')
 table(['CPI horizon','Domain','RMSE skill vs both'],[[int(r.horizon),GROUPS[int(r.model_id[-1])],f'{r.skill_pct:+.4f}%'] for r in winners.itertuples()],[90,285,120],padding=5)
-p('The both-baseline comparator selects the smaller <b>aggregate</b> AR or zero loss within the same target, horizon, origin period and loss function. It never selects the smallest error separately for each observation. It is a descriptive, retrospective comparator, not a prospective model-selection rule.')
+p('The both-baseline comparator selects the smaller <b>aggregate</b> AR or zero loss within the same target, horizon, origin period and loss function. It never selects the smallest error separately for each observation. These 96 domain–target–horizon comparisons involve eight domains. The comparator is descriptive and retrospective, rather than a prospective model-selection rule.')
 p('Under MAE, the both-baseline count rises to 15/96, with five comparisons for each target. Thus even the statement that only CPI benefits is conditional on the full-test RMSE definition. Multiple comparisons and small effects preclude a significance or future-superiority claim.')
 
 page('6. MAE and RMSE can rank models differently')
@@ -186,9 +186,9 @@ table(['View','Evidence interaction'],[['Research Discoveries','Four findings op
 p('Account-free launch','Sub')
 p('Extract the submission, open a terminal in its macrosignal directory, and run <b>python scripts/serve.py</b>. Open http://127.0.0.1:4173. Python\'s standard library is sufficient for this built application. No npm install, model recomputation or personal login is required. The single-file report/demo_fallback.html and slide 9 provide static alternatives.')
 p('Reproduction and verification','Sub')
-p('The package retains pinned requirements, raw snapshot and official metadata, prepared data, frozen configuration, scientific scripts/tests, complete saved forecasts and recorded factor fits. For numerical verification, install requirements and the local package, then run <b>python -m pytest -q tests analysis/phase2/test_analysis.py</b>. Phase II analysis reads existing forecasts. Its 71-file guard prevents silent scientific changes.')
-p('All 30 scientific and analysis tests passed. Ten browser tests cover existing views and new interactions, including 360 sampled task/loss/benchmark/period selections, rolling maturity, replay concealment and exports, exact factor navigation and mobile operation with external traffic blocked. Independent ledger calculations verify all 4,680 exported comparisons. Package receipts and numerical checks are included under docs/.')
-p('The application supports course Option B: AI assistance improves an inspectable forecasting product. The forecasts themselves come from the specified conventional models, not an LLM. The presentation has ten slides and an estimated 570-second script. Its timings are not a claimed rehearsal.')
+p('The README separates application viewing, scientific source review and reproduction. After installing the pinned requirements and local package, <b>python scripts/reproduce_submission.py --output ../reproduction</b> reruns the fixed forecasting specification and Phase II analysis in isolated copies, compares their tables and preserves all submitted files. Saved-artifact verification runs tests without regenerating the experiment. The 71-file guard detects scientific changes.')
+p('Thirty scientific and analysis tests and seventeen browser tests cover the views and interactions, including 360 sampled task/loss/benchmark/period selections, rolling maturity, repeated replay concealment, exports, exact factor navigation and offline mobile operation. Independent ledger calculations verify all 4,680 exported comparisons. Actual validation and clean-environment receipts are included under docs/.')
+p('The application supports course Option B: AI assistance improves an inspectable forecasting product. Conventional models generate the forecasts. The presentation retains ten slides and 1,049 spoken words, with an estimated 550-second duration including pauses and the short demo. Timing awaits an actual presenter rehearsal.')
 
 page('13. Conclusions, limits and implications')
 p('More economic information helps conditionally in this fixed design. Benchmark sensitivity is the first qualification: many AR-relative gains disappear against zero change. Loss sensitivity is the second: a small improvement in average absolute error can coexist with much larger squared-error loss. Horizon and period differences further restrict any claim of stable usefulness.')
@@ -213,7 +213,7 @@ def chrome(canvas,doc):
 SimpleDocTemplate(str(out/'MacroSignal_Report.pdf'),pagesize=(595,842),rightMargin=50,leftMargin=50,topMargin=46,bottomMargin=62,title="MacroSignal: When More Information Isn't Enough",author='Gabai').build(story,onFirstPage=chrome,onLaterPages=chrome)
 (out/'MacroSignal_Report.md').write_text('\n'.join(md),encoding='utf-8')
 import fitz
-doc=fitz.open(out/'MacroSignal_Report.pdf');render=ROOT/'tmp/report-phase2';render.mkdir(parents=True,exist_ok=True)
+doc=fitz.open(out/'MacroSignal_Report.pdf');render=ROOT/'tmp/report-final';render.mkdir(parents=True,exist_ok=True)
 assert 5<=len(doc)<=20,len(doc)
 for i,pg in enumerate(doc):pg.get_pixmap(matrix=fitz.Matrix(1.5,1.5)).save(str(render/f'page-{i+1:02}.png'))
 print(json.dumps({'pages':len(doc),'planned_sections':page_count,'pdf_bytes':(out/'MacroSignal_Report.pdf').stat().st_size,'rendered_pages':len(doc)}))

@@ -1,0 +1,48 @@
+// Focused edits to the approved editable deck; preserves its native exhibits.
+import fs from 'node:fs/promises';
+import path from 'node:path';
+import {fileURLToPath,pathToFileURL} from 'node:url';
+import {createRequire} from 'node:module';
+import {execFileSync} from 'node:child_process';
+const ROOT=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
+const modules=process.env.RUNTIME_NODE_MODULES, skill=process.env.PRESENTATION_SKILL_DIR, python=process.env.RUNTIME_PYTHON;
+if(!modules||!skill||!python)throw Error('Set the bundled presentation runtime variables as in scripts/slides_phase2.mjs.');
+const req=createRequire(path.join(modules,'__runtime__.cjs'));
+const {PresentationFile,FileBlob}=await import(pathToFileURL(req.resolve('@oai/artifact-tool')).href);
+const {makeSpeakerNotesParagraphs,finalizePresentation}=await import(pathToFileURL(path.join(skill,'container_tools/artifact_tool_utils.mjs')).href);
+const input=process.env.PRESENTATION_SOURCE||path.join(ROOT,'report/MacroSignal_Presentation.pptx');
+const out=path.join(ROOT,'tmp/final-delivery'),tmp=path.join(ROOT,'tmp/slides-final');
+await fs.mkdir(out,{recursive:true});await fs.mkdir(tmp,{recursive:true});
+const P=await PresentationFile.importPptx(await FileBlob.load(input));
+const before=await P.inspect({select:'$.slides[*]',include:['id','index','layout','elements.id','elements.name','elements.kind','elements.text','elements.position']});
+await fs.writeFile(path.join(tmp,'before.json'),JSON.stringify(before.records,null,2));
+function edit(index,name,value){const matches=before.records[index].elements.filter(e=>e.name===name);if(matches.length!==1)throw Error(`Expected one ${index+1}:${name}`);const target=P.resolve(matches[0].id);target.text=value;return target;}
+// Retain the title treatment and remove the outcome from the opening question.
+const q=edit(0,'Question','April 2020. Unemployment has reached 14.8%.\nWhat would you predict for the next twelve months?');
+q.position={left:65,top:340,width:1110,height:170};q.text.style={fontFamily:'Arial',fontSize:'30pt',color:'#ffffff',bold:true,insets:0};
+edit(0,'Origin','');edit(0,'Origin definition','');
+edit(0,'Forecast setup','Labor factor forecast: +23.64 pp over twelve months');
+edit(8,'Title','Test a positive result against another baseline');
+edit(8,'Subtitle','Two comparisons: change the benchmark, then select a network relationship');
+edit(7,'Endpoint rates','Predicted rate: 38.44%\nRealized rate: 6.1%\nAbsolute error: 32.34 pp');
+edit(8,'Demo fallback heading','Benchmark check');
+edit(8,'Fallback state','Global3, unemployment\n12 months, RMSE\nOrigins: 2020–2021');
+edit(8,'Fallback conclusion','+15.59% versus AR\n−60.45% versus both\nLabor link: −106.40%');
+edit(9,'Findings','Benchmark and loss change rankings\n89/96 comparison signs vary by period\nNo domain beats both in every period');
+edit(9,'Limits heading','What remains unestablished');
+const oldNotes=JSON.parse(await fs.readFile(path.join(ROOT,'report/slide_source.json'),'utf8'));
+const cues=JSON.parse(await fs.readFile(path.join(ROOT,'scripts/presentation_refinement.json'),'utf8'));
+const words=cues.reduce((n,s)=>n+s.cue.match(/\b[\w]+(?:[-'][\w]+)*\b/g).length,0);
+const seconds=cues.reduce((n,s)=>n+s.seconds,0);
+if(words<1000||words>1100||seconds<540||seconds>570)throw Error('Narration contract failed');
+const scripts=cues.map((s,i)=>({slide:i+1,seconds:s.seconds,cues:[s.cue],sources:oldNotes[i].sources}));
+scripts[8].sources=['analysis/phase2/tables/comparisons.csv; UNRATE h=12 RMSE 2020–2021; global3 and domain_2','Demo: report/demo_instructions.md. Static fallback: report/demo_fallback.html. Allow 20 seconds for interaction within this slot.'];
+for(let i=0;i<10;i++)P.slides.items[i].speakerNotes.text=makeSpeakerNotesParagraphs({cues:scripts[i].cues,sources:scripts[i].sources});
+let elapsed=0;const stamp=n=>`${Math.floor(n/60)}:${String(n%60).padStart(2,'0')}`;
+await fs.writeFile(path.join(out,'presentation_script.md'),`# When More Information Isn't Enough\n\nMacroSignal: Mapping Economic Predictive Information Across Time\n\n${words} spoken words. Estimated duration: **9 minutes 10 seconds (550 seconds)**, including pauses and approximately 20 seconds of demonstration interaction. This timing is an estimate until the presenter rehearses; no rehearsal or recording is claimed. Ten slides total. The outcome first appears on slide eight.\n\n`+scripts.map(s=>{let start=elapsed;elapsed+=s.seconds;return `## Slide ${s.slide} · ${stamp(start)}–${stamp(elapsed)} (${s.seconds} seconds)\n\n${s.cues.join('\n\n')}\n\nSources: ${s.sources.join('; ')}\n`}).join('\n'));
+await fs.writeFile(path.join(out,'slide_source.json'),JSON.stringify(scripts,null,2)+'\n');
+await (await PresentationFile.exportPptx(P)).save(path.join(tmp,'candidate.pptx'));
+execFileSync(python,[path.join(ROOT,'scripts/preserve_slide_chart_parts.py'),input,path.join(tmp,'candidate.pptx')]);
+const finalPath=path.join(out,process.env.PRESENTATION_OUTPUT_NAME||'MacroSignal_Presentation.pptx');
+const receipt=await finalizePresentation({workspaceDir:ROOT,candidatePath:path.join(tmp,'candidate.pptx'),finalPath,pythonExecutable:python,integrityValidatorPath:path.join(skill,'container_tools/inspect_presentation_package_integrity.py'),layoutValidatorPath:path.join(skill,'container_tools/inspect_presentation_layout_geometry.py'),layoutArgs:['--expected-slide-size-emu','12192000,6858000','--validate-bullet-geometry','--require-native-table-slide','4','--require-native-table-slide','5','--cover-role','preserve'],sourcePresentationPath:input,explicitTotalSlideCount:10,maxTotalSlideCount:10,requiredNativeTableOwnerSlides:[4,5],requiredNativeChartOwnerSlides:[6,7,8,9],fontPolicy:{basis:'design',families:['Arial']},verifyArtifactToolImport:true,receiptPath:path.join(tmp,path.basename(finalPath)+'.validation.json')});
+console.log(JSON.stringify({words,seconds,receipt}));

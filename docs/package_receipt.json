@@ -1,10 +1,10 @@
 {
   "passed": true,
   "archive": "MacroSignal_Submission.zip",
-  "archive_bytes": 170193935,
-  "archive_sha256": "579524927ae370c635823c89b88ad7d74b1bd52e891d8d091620a25ba4c5adfc",
-  "files": 13158,
-  "uncompressed_bytes": 650917771,
+  "archive_bytes": 103271249,
+  "archive_sha256": "c50ae2a0eeb5b90e3d17804320b5f4356396d2c40e5a77ac899bfab64ebd26ce",
+  "files": 6766,
+  "uncompressed_bytes": 387731754,
   "all_member_hashes_verified": true,
-  "elapsed_seconds": 17.45
+  "elapsed_seconds": 10.72
 }

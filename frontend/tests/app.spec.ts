@@ -30,9 +30,9 @@ test('lab and replay keep forecasts fixed and conceal outcomes; latest remains u
  for(const row of concealed.split('\n').slice(1)){
   const cells=row.split(',');expect(cells[fields.indexOf('actual')]).toBe('""');expect(cells[fields.indexOf('error')]).toBe('""');
  }
- const before=await page.getByText('Predicted cumulative change',{exact:false}).locator('..').textContent();
+ const before=await page.getByTestId('forecast-predictions').textContent();
  await page.getByRole('button',{name:'Reveal outcome',exact:true}).click();await expect(page.getByTestId('revealed-outcome')).toBeVisible();
- expect(await page.getByText('Predicted cumulative change',{exact:false}).locator('..').textContent()).toBe(before);
+ expect(await page.getByTestId('forecast-predictions').textContent()).toBe(before);
  await page.screenshot({path:'../tmp/phase2-screenshots/legacy-replay-desktop.png',fullPage:true});
  await page.getByRole('button',{name:'Next origin',exact:true}).click();await expect(page.getByTestId('withheld-outcome')).toBeVisible();
  await page.getByRole('tab',{name:'Forecast lab'}).click();await page.getByLabel('Forecast origin',{exact:true}).selectOption(research.eligibility.latest);await page.getByLabel('Horizon',{exact:true}).selectOption('1');

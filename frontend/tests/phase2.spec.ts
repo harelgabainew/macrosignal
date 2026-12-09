@@ -3,6 +3,7 @@ import fs from 'node:fs';
 const raw=JSON.parse(fs.readFileSync('public/data/phase2.json','utf8'));
 const unpack=(key:string)=>raw.tables[key].rows.map((r:any[])=>Object.fromEntries(raw.tables[key].columns.map((k:string,i:number)=>[k,r[i]])));
 const comparisons=unpack('comparisons'),rolling=unpack('rolling_verified');
+const research=JSON.parse(fs.readFileSync('public/data/research.json','utf8'));
 const fmt=(n:number,d=4)=>n.toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d});
 
 test('discoveries populate complete evidence states',async({page})=>{
@@ -11,9 +12,10 @@ test('discoveries populate complete evidence states',async({page})=>{
   ['benchmark','Predictive atlas','CPIAUCSL','1','domain_8','rmse','both','all'],
   ['metric','Predictive atlas','UNRATE','12','domain_2','mae','zero','all'],
   ['horizon','Signal network','CPIAUCSL','1','domain_8','rmse','ar','all'],
-  ['instability','Forecast lab','UNRATE','12','global3','rmse','ar','2020-2021']]){
+  ['instability','Predictive atlas','UNRATE','12','global3','rmse','ar','2020-2021']]){
   await page.getByRole('tab',{name:'Research discoveries'}).click();await page.getByTestId(`discovery-${id}`).click();
   await expect(page.getByRole('tab',{name:view})).toHaveAttribute('aria-selected','true');
+  if(view==='Signal network')await page.getByRole('tab',{name:'Predictive atlas'}).click();
   for(const [label,value] of [['Outcome',target],['Horizon',h],['Information set',model],['Loss function',loss],['Benchmark',bench],['Origin period',period]])await expect(page.getByLabel(label,{exact:true})).toHaveValue(value);
  }
  await page.getByRole('tab',{name:'Research discoveries'}).click();await page.screenshot({path:'../tmp/phase2-screenshots/discoveries-desktop.png',fullPage:true});
@@ -44,12 +46,12 @@ test('network supports edge selection, controls, keyboard and linked views',asyn
  for(let g=1;g<=8;g++)for(const target of ['INDPRO','CPIAUCSL','UNRATE']){
   const r=comparisons.find((x:any)=>x.target===target&&x.horizon===12&&x.model_id===`domain_${g}`&&x.period==='2010-2019'&&x.metric==='mae'&&x.benchmark==='both');
   const line=page.getByTestId(`edge-${g}-${target}`);await line.focus();await page.keyboard.press('Enter');
-  await expect(page.getByLabel('Outcome',{exact:true})).toHaveValue(target);await expect(page.getByLabel('Information set',{exact:true})).toHaveValue(`domain_${g}`);
+  await expect(page.getByTestId('selected-evidence').locator('.pill')).toContainText(research.manifest.targets[target].name);await expect(page.getByTestId('selected-evidence').locator('h3')).toHaveText(research.groups[String(g)]);
   await expect(line.locator('title')).toContainText(`MAE ${fmt(r.model_loss)} versus ${fmt(r.benchmark_loss)}`);
   const color=Math.abs(r.skill_pct)<1?'#97a7ac':r.skill_pct>0?'#126b87':'#ad4b22';await expect(line.locator('path').first()).toHaveAttribute('stroke',color);
  }
  const edge=page.getByTestId('edge-3-CPIAUCSL');await edge.focus();await page.keyboard.press('Enter');
- await expect(page.getByLabel('Outcome',{exact:true})).toHaveValue('CPIAUCSL');await expect(page.getByLabel('Information set',{exact:true})).toHaveValue('domain_3');
+ await expect(page.getByTestId('selected-evidence').locator('.pill')).toContainText(research.manifest.targets.CPIAUCSL.name);await expect(page.getByTestId('selected-evidence').locator('h3')).toHaveText(research.groups['3']);
  await page.screenshot({path:'../tmp/phase2-screenshots/network-desktop.png',fullPage:true});
  await page.getByRole('button',{name:'Open in atlas'}).click();await expect(page.getByTestId('cell-3-12')).toHaveAttribute('aria-pressed','true');
  await page.getByRole('button',{name:'Explore the factor'}).click();await expect(page.getByText('Fit ID:',{exact:false})).toContainText('CPIAUCSL_2019-04_3');
@@ -57,7 +59,7 @@ test('network supports edge selection, controls, keyboard and linked views',asyn
 });
 
 test('rolling uses mature outcomes and displays distinct retrospective dating',async({page})=>{
- await page.goto('/');await page.getByTestId('discovery-instability').click();
+ await page.goto('/');await page.getByTestId('discovery-instability').click();await page.getByRole('button',{name:'Inspect this forecast'}).click();
  const r=rolling.filter((x:any)=>x.target==='UNRATE'&&x.horizon===12&&x.model_id==='global3'&&x.first_endpoint_mature_month<='2020-04').at(-1);
  expect(r.window_end).toBe('2019-04');await expect(page.getByTestId('mature-evidence')).toContainText('2016-05–2019-04');await expect(page.getByTestId('mature-evidence')).toContainText(fmt(r.ar_skill_rmse));
  await page.getByLabel('Chart dating').selectOption('origin');await expect(page.getByText('Neither view reconstructs',{exact:false})).toBeVisible();await page.screenshot({path:'../tmp/phase2-screenshots/lab-rolling.png',fullPage:true});

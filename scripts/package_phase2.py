@@ -20,7 +20,7 @@ if archive.exists():
     raise SystemExit('Archive already exists. Use a new destination to preserve it.')
 allowed = {'src','scripts','tests','config','docs','artifacts','data','frontend','report','analysis'}
 top = {'README.md','pyproject.toml','requirements.txt','requirements.in','.gitignore','.gitattributes'}
-skip = {'node_modules','__pycache__','.pytest_cache','test-results','.git','logs'}
+skip = {'node_modules','__pycache__','.pytest_cache','test-results','.git'}
 skip_names = {'frontend_test_results.json','package_manifest.json','package_receipt.json',
               'phase2_package_receipt.json','review_manifest.json','privacy_audit.json'}
 raw_names = {'source_manifest.json','fred_md_2026-11.csv','official_appendix.zip',
@@ -34,6 +34,9 @@ def include(path):
     if path.name in skip_names or path.name.endswith('_log.txt'): return False
     if path.suffix in {'.pyc','.tsbuildinfo'}: return False
     if parts[0] == 'analysis' and parts[1] != 'phase2': return False
+    # The complete static bundle lives once in dist; restore_frontend_cache.py
+    # makes an exact copy for source rebuilding when requested.
+    if parts[:3] == ('frontend','public','data'): return False
     if parts[:2] == ('data','raw') and path.name not in raw_names: return False
     if parts[0] == 'report' and re.search(r'_v\d+\.pptx$',path.name): return False
     return True
@@ -61,8 +64,8 @@ with zipfile.ZipFile(archive,'x',zipfile.ZIP_DEFLATED,compresslevel=6) as z:
         entries.append({'path':rel,'bytes':len(data),'sha256':hashlib.sha256(data).hexdigest()})
         z.writestr('macrosignal/'+rel,data)
         if i%2000==0: print(f'Packaged {i} of {len(files)} files',flush=True)
-    manifest = {'format_version':2,'project':'MacroSignal Phase II','files':entries,
-                'excluded':'environments, installed dependencies, git internals, temporary drafts, old package receipts, raw execution logs and administrative audit material'}
+    manifest = {'format_version':3,'project':'MacroSignal final submission','files':entries,
+                'excluded':'environments, installed dependencies, git internals, temporary drafts, duplicate frontend/public/data cache, old package receipts, raw execution logs and administrative audit material'}
     payload = json.dumps(manifest,indent=2).encode()
     z.writestr('macrosignal/docs/package_manifest.json',payload)
 with zipfile.ZipFile(archive) as z:

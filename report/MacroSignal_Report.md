@@ -120,7 +120,7 @@ For error e = actual − predicted, RMSE = sqrt(mean(e²)), MAE = mean(|e|), and
 
 Table 1. Full matched test, n=221 per cell. Production and CPI use cumulative log points; unemployment uses percentage points. Smaller is better. Complete MAE, bias, denominators, period dates and all model comparisons are available in metrics.csv.
 
-The simple benchmark is consequential: zero change beats AR in all eight production/unemployment tasks and loses in all four CPI tasks. A positive atlas cell only demonstrates improvement over the fixed AR specification, not superiority over every reasonable benchmark.
+Zero change beats AR in all eight production/unemployment tasks and loses in all four CPI tasks. Positive skill against both means beating both baselines. Negative skill means losing to the better baseline, not necessarily both.
 
 
 ## 5. The benchmark changes the finding
@@ -142,7 +142,7 @@ Against AR, 48/96 domain comparisons reduce full-test RMSE. Against zero, 32/96 
 | 12 | Housing | +0.3165% |
 | 12 | Prices | +0.2080% |
 
-The both-baseline comparator selects the smaller **aggregate** AR or zero loss within the same target, horizon, origin period and loss function. It never selects the smallest error separately for each observation. It is a descriptive, retrospective comparator, not a prospective model-selection rule.
+The both-baseline comparator selects the smaller **aggregate** AR or zero loss within the same target, horizon, origin period and loss function. It never selects the smallest error separately for each observation. These 96 domain–target–horizon comparisons involve eight domains. The comparator is descriptive and retrospective, rather than a prospective model-selection rule.
 
 Under MAE, the both-baseline count rises to 15/96, with five comparisons for each target. Thus even the statement that only CPI benefits is conditional on the full-test RMSE definition. Multiple comparisons and small effects preclude a significance or future-superiority claim.
 
@@ -304,11 +304,11 @@ Extract the submission, open a terminal in its macrosignal directory, and run **
 
 Reproduction and verification
 
-The package retains pinned requirements, raw snapshot and official metadata, prepared data, frozen configuration, scientific scripts/tests, complete saved forecasts and recorded factor fits. For numerical verification, install requirements and the local package, then run **python -m pytest -q tests analysis/phase2/test_analysis.py**. Phase II analysis reads existing forecasts. Its 71-file guard prevents silent scientific changes.
+The README separates application viewing, scientific source review and reproduction. After installing the pinned requirements and local package, **python scripts/reproduce_submission.py --output ../reproduction** reruns the fixed forecasting specification and Phase II analysis in isolated copies, compares their tables and preserves all submitted files. Saved-artifact verification runs tests without regenerating the experiment. The 71-file guard detects scientific changes.
 
-All 30 scientific and analysis tests passed. Ten browser tests cover existing views and new interactions, including 360 sampled task/loss/benchmark/period selections, rolling maturity, replay concealment and exports, exact factor navigation and mobile operation with external traffic blocked. Independent ledger calculations verify all 4,680 exported comparisons. Package receipts and numerical checks are included under docs/.
+Thirty scientific and analysis tests and seventeen browser tests cover the views and interactions, including 360 sampled task/loss/benchmark/period selections, rolling maturity, repeated replay concealment, exports, exact factor navigation and offline mobile operation. Independent ledger calculations verify all 4,680 exported comparisons. Actual validation and clean-environment receipts are included under docs/.
 
-The application supports course Option B: AI assistance improves an inspectable forecasting product. The forecasts themselves come from the specified conventional models, not an LLM. The presentation has ten slides and an estimated 570-second script. Its timings are not a claimed rehearsal.
+The application supports course Option B: AI assistance improves an inspectable forecasting product. Conventional models generate the forecasts. The presentation retains ten slides and 1,049 spoken words, with an estimated 550-second duration including pauses and the short demo. Timing awaits an actual presenter rehearsal.
 
 
 ## 13. Conclusions, limits and implications

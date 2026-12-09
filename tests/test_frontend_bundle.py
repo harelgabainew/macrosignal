@@ -3,9 +3,10 @@ import json
 import numpy as np
 import pandas as pd
 from macrosignal.common import ROOT
+DATA=next(p for p in [ROOT/'frontend/public/data',ROOT/'frontend/dist/data'] if (p/'research.json').exists())
 
 def test_frontend_forecasts_and_metrics_match_saved_results():
-    data=json.loads((ROOT/'frontend/public/data/research.json').read_text())
+    data=json.loads((DATA/'research.json').read_text())
     for key,filename in [('forecasts','scored_forecasts.csv'),('metrics','metrics.csv')]:
         a=pd.DataFrame(data[key]);b=pd.read_csv(ROOT/'artifacts/macrosignal-202611-v1'/filename)
         # JSON null and a blank CSV cell encode the same missing value.
@@ -24,7 +25,7 @@ def test_factor_cache_projects_each_selected_origin_with_its_exact_fit():
                 cutoff=str(pd.Period(origin)-horizon)
                 for group in ['1','8','global']:
                     fid=f'{target}_{cutoff}_{group}'
-                    cache=json.loads((ROOT/'frontend/public/data/factors'/f'{fid}.json').read_text())
+                    cache=json.loads((DATA/'factors'/f'{fid}.json').read_text())
                     assert cache['fit_id']==fid
                     w=weights[weights.fit_id==fid]
                     for c in cache['components']:

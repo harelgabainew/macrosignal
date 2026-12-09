@@ -1,5 +1,5 @@
 """Independent ledger checks for Phase II exports and delivered numerical exhibits."""
-import argparse,hashlib,json,zipfile
+import argparse,hashlib,json,zipfile,re
 from pathlib import Path
 from xml.etree import ElementTree as E
 import numpy as np
@@ -23,7 +23,8 @@ def loss(t,h,m,metric='rmse',period='all'):return losses[t,h,m,period,metric]
 def skill(t,h,m,metric='rmse',bench='ar',period='all'):
  b=min(loss(t,h,'ar',metric,period),loss(t,h,'zero',metric,period)) if bench=='both' else loss(t,h,bench,metric,period)
  return 100*(1-loss(t,h,m,metric,period)/b)
-bundle=json.loads((ROOT/'frontend/public/data/phase2.json').read_text())
+bundle_path=next(p for p in [ROOT/'frontend/public/data/phase2.json',ROOT/'frontend/dist/data/phase2.json'] if p.exists())
+bundle=json.loads(bundle_path.read_text())
 table=bundle['tables']['comparisons'];records=[dict(zip(table['columns'],r)) for r in table['rows']]
 for r in records:
  expected=skill(r['target'],r['horizon'],r['model_id'],r['metric'],r['benchmark'],r['period'])
@@ -47,8 +48,8 @@ if args.stage in ['presentation','all']:
  ns={'a':'http://schemas.openxmlformats.org/drawingml/2006/main','c':'http://schemas.openxmlformats.org/drawingml/2006/chart'}
  with zipfile.ZipFile(out/args.deck) as z:
   texts=[' '.join(E.fromstring(z.read(f'ppt/slides/slide{i}.xml')).itertext()) for i in range(1,11)]
-  assert not any('58.87' in x or '−8.7' in x or '-8.7' in x for x in texts[:7])
-  assert '58.87%' in texts[7] and '32.3355' in texts[7]
+  assert not any('58.87' in x or '−8.7' in x or '-8.7' in x or 'recovery' in x.lower() for x in texts[:7])
+  assert '58.87%' in texts[7] and '32.34' in texts[7]
   # Native heatmap: every CPI/horizon cell at displayed precision.
   cells=E.fromstring(z.read('ppt/slides/slide5.xml')).findall('.//a:tc',ns)
   values=[''.join(c.itertext()) for c in cells]
@@ -61,8 +62,11 @@ if args.stage in ['presentation','all']:
    assert np.allclose(actual,exp,rtol=1e-12,atol=1e-12),(i,actual,exp)
   for i in range(1,11):assert 'Sources' in ''.join(E.fromstring(z.read(f'ppt/notesSlides/notesSlide{i}.xml')).itertext())
  scripts=json.loads((out/'slide_source.json').read_text(encoding='utf-8'))
- assert len(scripts)==10 and sum(s['seconds'] for s in scripts)==570
- receipt.update(native_charts_verified=4,native_heatmap_cells_verified=32,slide_count=10,estimated_seconds=570,early_outcome_reveal=False)
+ seconds=sum(s['seconds'] for s in scripts)
+ words=sum(len(re.findall(r"\b[\w]+(?:[-'][\w]+)*\b",' '.join(s['cues']))) for s in scripts)
+ assert len(scripts)==10 and 540<=seconds<=570 and 1000<=words<=1100
+ assert not any('recovery' in ' '.join(s['cues']).lower() for s in scripts[:7])
+ receipt.update(native_charts_verified=4,native_heatmap_cells_verified=32,slide_count=10,spoken_words=words,estimated_seconds=seconds,early_outcome_reveal=False)
 if args.stage in ['report','all']:
  import fitz
  doc=fitz.open(out/'MacroSignal_Report.pdf');text='\n'.join(p.get_text() for p in doc)

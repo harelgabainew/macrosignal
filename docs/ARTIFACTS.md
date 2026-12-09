@@ -22,6 +22,8 @@ All months use `YYYY-MM`. `origin` is the forecast anchor; `endpoint=origin+hori
 
 Paths in rows are project-relative; the tables do not contain API keys or personal paths. JSON serialization uses 12 decimal places for exported tabular values. Independent bundle tests verify agreement with full-precision CSVs within `atol=1e-9, rtol=1e-10` and independently reconstruct selected cached scores with full-precision saved parameters.
 
+In the final archive, the browser data is stored once under `frontend/dist/data`. The `public/data` paths above identify the source-build cache. `scripts/restore_frontend_cache.py` restores that cache byte for byte when rebuilding; standard-Python viewing and scientific verification read the packaged build directly. This deduplication introduces no further rounding or data removal.
+
 A factor `fit_id` is `TARGET_CUTOFF_GROUP`, where group is `1`–`8` or `global`. Different origins/horizons with the same target and cutoff legitimately reuse one parameter fit. Forecast references retain the origin and horizon context. Histories always project one saved transform; components from separate folds are not concatenated into a purported stable factor series. Largest-absolute eigenvector weight is oriented positive, with lexicographic identifier ties.
 
 `period=all` is the primary test. Other periods select forecast **origins** in 2007–2009, 2010–2019, 2020–2021 or 2022 onward. Outcomes may extend past period boundaries. Missing/impossible/failed states are logged; no fit failed and no point endpoint was impossible in this run. An empty development rolling table is intentional because predefined historical windows start in the test period. It is an empty file, not missing research evidence.

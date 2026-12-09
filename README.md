@@ -1,156 +1,106 @@
 # MacroSignal
 
-**When More Information Isn't Enough — Mapping Economic Predictive Information Across Time.** A CSCI E-116 final project using a pinned November 2026 FRED-MD panel, chronological factor regressions, and a standalone React/TypeScript frontend.
+**When More Information Isn't Enough** — Mapping Economic Predictive Information Across Time. A CSCI E-116 revised-data pseudo-out-of-sample forecasting investigation with a standalone React application.
 
-## Open the finished work
+The implementation through `de71b55` was reviewed and approved overall. Final refinements preserve its scientific design and all 71 protected inputs. Start with one of these three pathways.
 
-- [Phase II release and complete submission ZIP](https://github.com/harelgabainew/macrosignal/releases/tag/v2.0.0): built account-free app, data, source and all course deliverables.
-- [Hosted MacroSignal website](https://macrosignal.harel-gabai-7431.chatgpt.site): published through OpenAI Sites with owner-only access; sign in with the owning ChatGPT account.
-- [Research report](report/MacroSignal_Report.pdf): 15 pages, including benchmark sensitivity, loss reversals, horizon differences, historical instability, methods and references.
-- [Editable presentation](report/MacroSignal_Presentation.pptx): 10 slides with speaker notes, editable tables and charts.
-- [Slide reading copy](report/MacroSignal_Slides.pdf) and [timed speaking script](report/presentation_script.md).
-- [Static demonstration fallback](report/demo_fallback.html): opens directly, with embedded figures and an outcome reveal; no server or account needed.
-- [Phase II findings](analysis/phase2/FINDINGS.html), [delivery journal](docs/phase2_delivery_journal.md), and [readiness report](docs/READINESS.md). Phases 0 and 1 were reviewed and approved; that review is complete.
-- [Experiment journal](docs/journal.md): explanations before each phase, actual outputs, decisions and interpretations.
-- [Artifact schemas](docs/ARTIFACTS.md), [validation evidence](docs/VALIDATION.md), and [delivery/course alignment](docs/DELIVERY.md).
+## A. Explore the application
 
-The current local submission ZIP in the sibling `submission` directory includes the built application. From its extracted project directory, with Python installed:
+Extract the complete submission ZIP, open a terminal in its `macrosignal` folder, and run:
 
 ```powershell
 python scripts/serve.py
 ```
 
-Open **http://127.0.0.1:4173**. The application needs no API key, account, Node installation, model download or external network connection to display the packaged results. It fetches local static files; use the server rather than opening `index.html` as a file. Stop with Ctrl+C. If that port is occupied, use `python scripts/serve.py --port 4174`.
+Open **http://127.0.0.1:4173**. Only a standard Python installation and a modern browser are needed. No dependency installation, Node, account, API key, model fitting or external network connection is required. Stop with Ctrl+C. If the port is occupied, use `python scripts/serve.py --port 4174` and open the corresponding URL. Serve the files locally rather than opening `index.html` directly.
 
-The public source repository is [harelgabainew/macrosignal](https://github.com/harelgabainew/macrosignal). A Git clone contains the scientific source, pinned inputs, results and reports. Generated frontend data and build output are omitted from Git; recreate them before running the app or the full test suite:
+The six linked views are Research Discoveries, Predictive Atlas, Signal Network, Forecast Laboratory, Factor Inspector and Historical Replay. Controls appear where they affect the content and preserve shared selections. Start with the neutral April 2020 question, then compare the forecasts and reveal the actual outcome. Re-selecting an episode conceals it again. The full research ledger remains available through Method & data; replay concealment is a teaching interaction.
 
-```powershell
-git clone https://github.com/harelgabainew/macrosignal.git
-cd macrosignal
-python -m venv .venv
-.venv\Scripts\python.exe -m pip install -r requirements.txt -e .
-.venv\Scripts\python.exe scripts/export_frontend.py
-.venv\Scripts\python.exe scripts/compact_frontend.py
-.venv\Scripts\python.exe scripts/export_phase2.py
-cd frontend
-npm ci
-npm run build
-cd ..
-.venv\Scripts\python.exe -m pytest -q tests analysis/phase2/test_analysis.py
-python scripts/serve.py
-```
-
-These export steps use the saved results and do not refit the research models. [Hosting notes](docs/HOSTING.md) describe the separate OpenAI Sites deployment.
-
-The six linked views are Research Discoveries, Economic Signal Network, Predictive Atlas, Forecast Laboratory, Factor Inspector and Historical Replay. Metric, benchmark, period, target, horizon and model controls follow the evidence. The both-baseline comparator is the lower aggregate loss of AR and zero change for the selected task and period. Replay conceals its outcome and comparison-export outcome fields until reveal; the full research ledger remains available in the methods panel for analysis. This is a teaching interaction, not an access-control system.
-
-## What the experiment found
-
-The main run contains **34,476 test forecasts and 156 unscored latest projections**, with no invalid fits. Every primary task uses the same **221 eligible origins, January 2007–August 2025**, with five documented exclusions from the nominal window ending October 2025.
-
-- **48 of 96** domain/horizon/target comparisons improve RMSE relative to AR. The largest domain gain is **6.93%**; the largest loss is **28.63%**.
-- Only **8 of 96** improve RMSE relative to both AR and zero change: all are CPI tasks, and seven gains are below 1%. MAE gives 15 wins against both.
-- Labor-factor unemployment at 12 months improves MAE against zero change by **2.86%**, but worsens RMSE by **40.01%**. April 2020 contributes **58.87%** of its squared error.
-- **89 of 96** domain comparisons change the sign of their AR-relative RMSE skill across four origin periods; none beats both baselines in every period.
-- Global3 improves all four unemployment tasks relative to AR, but worsens every production and CPI task.
-- **Zero change beats AR and the factor models on every full-test production and unemployment horizon.** AR-relative improvement alone is insufficient evidence of a useful forecasting advantage.
-- Nominal 80% empirical prediction intervals cover **58.82–86.43%** across the 156 tasks. Coverage is descriptive and not guaranteed for future data.
-
-This is a revised-data pseudo-out-of-sample analysis. It does not reconstruct historical data vintages or publication lags. Overlapping outcomes, multiple comparisons and structural changes limit inference. No causal, significance or general superiority claim is made.
-
-## Data and fixed design
-
-The official source is the [Federal Reserve Bank of St. Louis FRED-MD page](https://www.stlouisfed.org/research/economists/mccracken/fred-databases). The unmodified monthly CSV has 126 series and 814 months, January 1959–October 2026. The official appendix supplies groups, descriptions and all seven transformation codes. Files, URLs, retrieval times and SHA-256 hashes are in `data/raw/source_manifest.json`.
-
-The initial 1980–1998 coverage/variance screen retains 125 candidates; ACOGNO is excluded. Removing each exact target leaves 124 candidate predictors per outcome. Missing values are preserved until training-only mean imputation. There is no interpolation, winsorization or crisis removal.
-
-| Design item | Fixed choice |
+| Deliverable | File |
 |---|---|
-| Targets | INDPRO and CPIAUCSL: cumulative natural-log change ×100; UNRATE: percentage-point change |
-| Horizons | Separate direct regressions for 1, 3, 6 and 12 calendar months |
-| Target history | Current one-month change and five preceding changes, with intercept |
-| Core models | AR, global3, one PC from each of eight official groups |
-| Context models | Zero change, global1, joint8; fixed before held-out evaluation |
-| PCA and scaling | Expanding sample from 1980 through origin minus horizon; full SVD, deterministic sign |
-| Supervised rows | Anchors through origin minus horizon; labels must end at or before origin |
-| Development | 72 origins, January 2000–December 2005 |
-| Test | 221 common origins; 2007-01–2025-08 after eligibility exclusions |
-| Intervals | Empirical 10th/90th percentiles of ≥60 earlier matured OOS errors, same task/model |
-| Latest | September 2026; all latest actual/error fields remain null |
+| Research report, 15 pages | [PDF](report/MacroSignal_Report.pdf) and [editable Markdown](report/MacroSignal_Report.md) |
+| Presentation, ten slides | [Editable PowerPoint](report/MacroSignal_Presentation.pptx) and [PDF](report/MacroSignal_Slides.pdf) |
+| Narration, 1,049 words | [Timed script](report/presentation_script.md), estimated 9:10 including pauses/demo |
+| Short demonstration | [Exact steps](report/demo_instructions.md) and [static fallback](report/demo_fallback.html), which opens directly without a server |
+| Additional findings | [Phase II reading copy](analysis/phase2/FINDINGS.html) and [tables](analysis/phase2/tables) |
+| Delivery evidence | [Readiness](docs/READINESS.md) and [final refinement journal](docs/final_refinement_journal.md) |
 
-The latest one-month endpoint is already inside the snapshot and is labeled a historical-origin projection. Longer endpoints extend beyond the snapshot. Four endpoint forecasts do not define an intervening monthly forecast path.
+The archive is self-contained. GitHub and the owner's authenticated hosted website are optional access routes, not requirements for grading. Rehearsal and recording are presenter actions; the stated duration is an estimate.
 
-Configuration: `config/experiment.yaml`. The pre-test receipt is `artifacts/forecast_freeze.json`, code commit `1b248c57556c1e3f51ae4373e931e43fb871aa93`. Later changes add the application, documentation and verification; the frozen scientific code hashes remain unchanged.
+## B. Review the scientific methodology
 
-## Reproduce the Python analysis
+The scientific implementation is modular Python. No notebook is necessary to review it.
 
-Tested on Windows with Python **3.13.5**. Pinned dependencies are in `requirements.txt`; `requirements.in` describes the direct requirements. The models run efficiently on CPU with controlled BLAS threads. This project does not require an LLM or GPU inference.
+| Responsibility | Actual implementation |
+|---|---|
+| Initial acquisition and provenance | `scripts/download.py`; pinned URLs, sizes and hashes in `data/raw/source_manifest.json` |
+| Verify or restore exact original sources | `scripts/restore_sources.py` (`--check` uses local files only) |
+| Parse source and official groups | `src/macrosignal/data.py::read_source`; `scripts/audit.py` |
+| Seven transformations and target definitions | `src/macrosignal/transforms.py::transform`, `history`, `labels`, `endpoint` |
+| Initial screening and common-origin eligibility | `scripts/prepare.py`; decisions in `data/processed/eligibility.json` |
+| Training-only scaling, imputation and PCA | `src/macrosignal/factors.py::fit_factors` |
+| Direct regression estimation | `src/macrosignal/models.py::ols` and the engine in `src/macrosignal/backtest.py` |
+| Expanding chronological forecasts and saved fits | `src/macrosignal/backtest.py::run`, `save_fits`; CLI `scripts/backtest.py` |
+| Outcome attachment and matured-error intervals | `src/macrosignal/evaluate.py::attach`, `intervals` |
+| MAE, RMSE, bias, skill and rolling summaries | `src/macrosignal/evaluate.py::metrics`, `evaluate`; CLI `scripts/evaluate.py` |
+| Phase II descriptive comparisons | `analysis/phase2/analyze.py`: benchmark, metric, horizon and temporal stages |
+| Scientific checks | `tests/` and `analysis/phase2/test_analysis.py`: independent metrics, chronological leakage, exact factor projection and analytical safeguards |
+| Delivery claim checks | `scripts/validate_phase2_delivery.py`: independently calculates all 4,680 comparisons and checks report/deck exhibits |
+
+Fixed specification: `config/experiment.yaml`. Original pre-test receipt: `artifacts/forecast_freeze.json`, commit `1b248c57556c1e3f51ae4373e931e43fb871aa93`. Submitted test evidence: `artifacts/macrosignal-202611-v1`; development calibration pool: `artifacts/development-final`. Hash inventory: `analysis/phase2/input_hashes.json`.
+
+The November 2026 FRED-MD snapshot has 126 series and 814 months. Screening retains 125 candidates, then excludes each exact target, leaving 124 predictors per outcome. Targets are production and CPI cumulative natural-log changes ×100, and unemployment changes in percentage points. Separate direct regressions cover 1, 3, 6 and 12 months. Each uses the current monthly target change and five prior changes. Scaling/PCA and supervised anchors end at origin minus horizon; outcomes must mature by the origin. All 13 specifications use 221 common test origins, January 2007–August 2025, after five coverage exclusions. The ledger contains 34,476 scored test forecasts and 156 unscored latest projections.
+
+Three findings guide the presentation: 48/96 domain–target–horizon comparisons beat AR on full-test RMSE, but only 8/96 beat both baselines; labor factors at twelve-month unemployment improve MAE against zero by 2.86% while worsening RMSE by 40.01%; April 2020 contributes 58.87% of that model's squared error. Across four origin periods, 89/96 comparisons change their AR-relative RMSE sign. All results remain descriptive. Revised data, unmodeled release lags, overlapping outcomes and multiple comparisons limit inference.
+
+“Both” uses the lower aggregate AR or zero loss for the selected target, horizon, period and metric. Positive skill beats both; negative skill loses to the better baseline, not necessarily both. It never chooses a different baseline per observation. Small gains do not establish statistical significance or future superiority, and network connections are not causal.
+
+## C. Reproduce the research
+
+The validated environment uses **Python 3.13.5 on Windows**. The package declares Python ≥3.11, but other Python/platform combinations have not received this clean-environment validation. Dependencies are pinned in `requirements.txt`; `requirements.in` identifies direct requirements. Model calculations use CPU, with controlled BLAS threads. No GPU, LLM, API key or newly downloaded dataset is needed.
+
+From a fresh extracted `macrosignal` directory:
 
 ```powershell
 python -m venv .venv
 .venv\Scripts\python.exe -m pip install -r requirements.txt -e .
 .venv\Scripts\python.exe scripts/restore_sources.py --check
-.venv\Scripts\python.exe -m pytest -q
-.venv\Scripts\python.exe scripts/reproduce.py --prefix reproduction
+.venv\Scripts\python.exe -m pytest -q tests analysis/phase2/test_analysis.py
+.venv\Scripts\python.exe scripts/validate_phase2_delivery.py --stage all
+.venv\Scripts\python.exe scripts/reproduce_submission.py --output ../reproduction
 ```
 
-On macOS/Linux, replace `.venv\Scripts\python.exe` with `.venv/bin/python`. On OneDrive, `uv pip install --link-mode copy --python .venv\Scripts\python.exe -r requirements.txt -e .` avoids hard-link limitations. The original working environment was `.venv-run`; no environment is included in the submission archive.
+On macOS/Linux, the environment executable is `.venv/bin/python`. Dependency installation may require internet or a populated package cache. Application viewing and research execution after installation use packaged local data. Source files include the raw CSV and official appendix; their exact bytes must pass manifest checks. If a source is missing, `restore_sources.py` without `--check` retrieves only the pinned URLs and rejects any changed content. Source-provider terms remain applicable; no blanket redistribution license is asserted.
 
-`reproduce.py` verifies source hashes, audits and prepares data, runs development and test forecasts under **new IDs**, evaluates matured outcomes, and compares all saved scientific tables with the submitted run. A repeated prefix is rejected rather than overwriting results. New run IDs and timestamps differ; numerical values should agree within documented floating-point tolerance. Archive copies have no `.git` directory, so their new provenance may say `uncommitted`; the original frozen manifests and source hashes still identify the submitted calculation.
+The first tests and delivery validator verify saved artifacts. They do **not** regenerate the original experiment. The final orchestration command performs regeneration:
 
-If source files are absent, `python scripts/restore_sources.py` retrieves only the two manifest-pinned URLs and accepts only the recorded lengths and hashes. It never silently substitutes the latest vintage. If a provider replaces/removes a pinned file, it stops with an explicit mismatch or download error. Original source files and extracted official appendices are included in this local coursework archive for reproducibility. Source-provider and third-party terms remain applicable; no blanket redistribution license is asserted. See [St. Louis Fed legal information](https://www.stlouisfed.org/about-us/legal-information).
+1. Verify all 71 protected input hashes and reject an existing output directory.
+2. Copy scientific inputs into `../reproduction/forecasting`. Call the existing modular source check, audit, preparation, development backtest/evaluation and test backtest/evaluation under new run IDs. Compare seven scientific tables per run, including the intentionally empty development rolling table.
+3. In a separate `../reproduction/descriptive` copy, call the four original Phase II stages in order. Recreate their tables, figures and logs from the frozen ledger and compare every submitted analytical CSV.
+4. Write `../reproduction/reproduction_receipt.json` and per-stage logs. Confirm the submitted hashes still match.
 
-For individual stages:
+Expected forecast results are in `forecasting/artifacts/replica-development` and `forecasting/artifacts/replica-test`. Phase II results are in `descriptive/analysis/phase2`. New run IDs, runtime/provenance metadata and graphical file metadata may differ. Scientific table comparisons use absolute tolerance `1e-10` and relative tolerance `1e-12`; sample dates and table structures must agree. Regeneration estimates the same fixed models in isolated copies solely for reproducibility. It does not retune models or replace submitted fits. If repeating the command, choose a new output directory; existing results are deliberately preserved.
 
-```powershell
-python scripts/audit.py
-python scripts/prepare.py
-python scripts/backtest.py --run-id my-development --split development
-python scripts/evaluate.py --run my-development
-python scripts/backtest.py --run-id my-test --split test
-python scripts/evaluate.py --run my-test --development my-development
-```
+The fresh Windows/Python 3.13.5 installation took **205.8 seconds**, using downloads and the package cache. The corrected complete regeneration took **111.3 seconds**: 94.3 for the original experiment and 16.3 for the four Phase II stages, plus orchestration/comparison overhead. All 14 original tables matched within tolerance, and all 27 Phase II CSVs were byte-identical. The fresh environment passed 30 scientific tests in 22.68 seconds. Runtime varies by computer, filesystem and cache. `docs/final_reproduction_validation.json` records the installation, initial orchestration issue, corrected full run, package versions and exact results.
 
-Use the activated environment for these commands. The submission run is immutable in `artifacts/macrosignal-202611-v1`; its development calibration pool is `artifacts/development-final`. Optional moving-block bootstrap inference was deferred; no independent-error t-tests were substituted.
+### Optional source rebuild
 
-## Rebuild the frontend and figures
-
-Tested with Node **24**. `package-lock.json` pins the npm dependency graph. Prepared `frontend/public/data` is included, so an ordinary source rebuild needs only:
+The archive stores the complete static dataset once, in `frontend/dist/data`, to avoid duplicating thousands of files. Scientific verification can read it there. To rebuild the frontend from the archive, copy those exact bytes into Vite's source cache first:
 
 ```powershell
+python scripts/restore_frontend_cache.py
 cd frontend
 npm ci
 npm run build
 npm test
-cd ..
 ```
 
-Browser tests use the locally installed Microsoft Edge channel. On another platform, set an installed Playwright browser in `frontend/playwright.config.ts`. The production build itself has no browser-driver requirement. For development use `npm run dev` in `frontend`.
+This optional pathway requires Node 24/npm. Browser tests use installed Microsoft Edge; another platform needs an installed Playwright browser and a corresponding channel setting in `frontend/playwright.config.ts`. Neither Node nor a browser driver is needed for pathway A.
 
-To regenerate the static evidence bundle from the submitted run:
+A Git clone omits generated data/build output. After Python setup, run `scripts/export_frontend.py`, `scripts/compact_frontend.py` and `scripts/export_phase2.py`, then the npm commands above. Export reconstructs 6,426 factor histories from saved parameters without fitting models or rounding values. The approximately 19.47 MB main JSON makes the initial load heavier than later navigation.
 
-```powershell
-python scripts/figures.py
-python scripts/export_frontend.py
-python scripts/compact_frontend.py
-python scripts/export_phase2.py
-python scripts/report_phase2.py
-```
+`scripts/report_phase2.py` produces candidate report sources/PDF under `tmp/final-delivery`. `scripts/refine_presentation.mjs` applies the final edits to the existing editable deck using OpenAI's bundled Artifact Tool and Presentations helpers; its runtime variables are documented in the script. `scripts/presentation_refinement.json` contains the spoken text. `scripts/preserve_slide_chart_parts.py` preserves exact native worksheet evidence through import. Installed PowerPoint can export the deck through `scripts/render_powerpoint.ps1`. These authoring tools are optional; the delivered PDFs and PPTX are ready to read/edit. Earlier builders remain as historical source.
 
-`export_frontend.py` reconstructs 6,426 factor histories with their saved parameters and writes the complete static bundle. It intentionally targets the submitted run. Results from a new experiment must be explicitly selected and revalidated before replacing this bundle. `compact_frontend.py` removes JSON whitespace without changing values. The browser lazily requests one factor fit at a time. The main JSON is about 19.47 MB, so first load is heavier than subsequent interaction; this is a local research application.
+## Independence and AI acknowledgment
 
-`scripts/slides_phase2.mjs` is the current editable presentation source, authored with OpenAI's bundled Artifact Tool 2.8.129. It needs that authoring runtime and Presentations helper package, provided through `RUNTIME_NODE_MODULES`, `PRESENTATION_SKILL_DIR`, and `RUNTIME_PYTHON`; neither is needed to run the study or open/edit the delivered PPTX in PowerPoint. Set `PRESENTATION_OUTPUT_NAME` to a new name when regenerating a deck; validation deliberately refuses to overwrite a previously finalized output. `scripts/normalize_slide9_labels.py` removes redundant chart labels without changing chart data. `scripts/render_powerpoint.ps1 -Deck <candidate.pptx> -Render <render-directory> -Pdf <reading-copy.pdf>` exports through installed PowerPoint. Candidate reports and slides are staged under `tmp/phase2-delivery`; inspect and validate before replacing delivered copies. The original builders remain for historical reproducibility.
-
-`python scripts/validate_phase2_delivery.py --stage all` checks all 71 protected hashes, independently recalculates 4,680 comparisons and verifies the delivered report and deck. `python scripts/package_phase2.py` builds a fresh inventoried archive without overwriting a prior archive.
-
-## Demonstration
-
-1. Start at Research Discoveries. Follow benchmark sensitivity into CPI and compare AR, zero change and both.
-2. Explore the network across horizons. Select an edge to inspect its atlas, recorded factor or forecast evidence.
-3. Investigate April 2020 unemployment. Compare the three forecasts before revealing the outcome. Distinguish the +23.6355 percentage-point prediction from the implied 38.4355% unemployment rate.
-4. Reveal the actual −8.7 percentage-point change and compare MAE with RMSE. Omission diagnostics are retrospective sensitivity analyses; the full-sample result stays visible.
-5. Inspect the rolling lab's origin versus outcome-maturity dating, then the qualified favorable CPI cases. Use `report/demo_fallback.html` if the live demonstration is unavailable.
-
-## Independence and AI acknowledgement
-
-MacroSignal's implementation, forecasting analysis and submitted outputs were developed for this course using the documented FRED-MD source panel. No previously submitted analysis was reused. OpenAI Codex assisted implementation, testing, visualization and drafting. Verification includes independent metrics, chronological leakage tests, clean reproduction, browser tests and inspection of exported pages/slides. This is the course's Option B use of AI to build an analytical product; AI does not generate the forecasts.
+MacroSignal's implementation, forecasting analysis and outputs were developed for this course using the documented FRED-MD panel. No previously submitted analysis was reused. OpenAI Codex assisted coding, debugging, descriptive analysis, testing, visualization and drafting. Conventional statistical models generated the economic forecasts. The application fulfills course Option B through an interactive, inspectable forecasting product.

@@ -1,0 +1,12 @@
+{
+  "passed": true,
+  "protected_files": 71,
+  "all_match_approved_hash_inventory": true,
+  "submitted_forecast_rows": 34476,
+  "common_test_origins": 221,
+  "latest_unscored_forecasts": 156,
+  "forecast_ledger_sha256": "8d0c5f4574b3d4286d86807b09c66f32cfa700e30454e6d8677e859704ff4c8a",
+  "submitted_fits_replaced": false,
+  "model_specifications_retuned": false,
+  "verification_regeneration": "Fixed-specification fits were regenerated only in isolated directories and compared with the submitted evidence."
+}
