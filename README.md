@@ -4,6 +4,7 @@
 
 ## Open the finished work
 
+- [Phase II release and complete submission ZIP](https://github.com/harelgabainew/macrosignal/releases/tag/v2.0.0): built account-free app, data, source and all course deliverables.
 - [Hosted MacroSignal website](https://macrosignal.harel-gabai-7431.chatgpt.site): published through OpenAI Sites with owner-only access; sign in with the owning ChatGPT account.
 - [Research report](report/MacroSignal_Report.pdf): 15 pages, including benchmark sensitivity, loss reversals, horizon differences, historical instability, methods and references.
 - [Editable presentation](report/MacroSignal_Presentation.pptx): 10 slides with speaker notes, editable tables and charts.

@@ -55,3 +55,7 @@ Interpretation: the delivered demonstration is usable without the owning account
 ## Hosting compatibility correction
 
 The first publication credential expired during preparation and was renewed. The next upload was rejected by Sites' expanded-archive limit. All 6,426 factor histories are needed, so no fits or observations were removed. A lossless transport encoding replaces repeated history object keys with `[month, score]` positions in the hosted build only. All 3,483,447 rows decode exactly to the original objects, saving 55,735,152 bytes. The shared frontend accepts both encodings; the submission retains its original full-precision JSON. A dedicated browser test checks compact histories, component selection, chart rendering and unchanged weight exports. Both delivery formats are retested before publication.
+
+The refreshed extracted app passed all 12 browser tests in 28.5 seconds. The actual compact hosted build passed the same 12 tests in 28.4 seconds. Its static files total 208,968,865 bytes. The initial 71 protected scientific inputs and all report/deck bytes remain unchanged by this transport correction.
+
+The updated OpenAI Site deployment succeeded at 22:04 Jerusalem time on 9 December 2026, retaining the owner-only audience. The browser handoff could not open because its access host was unavailable; native deployment confirmation and local tests of the exact hosted build are the verification evidence. The public GitHub source retains the original history and release.

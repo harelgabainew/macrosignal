@@ -1,12 +1,12 @@
 {
   "project_id": "appgprj_6b1995fc82108191bdff5305733344e8",
-  "deployment_id": "appgdep_6b1997285c388191929dcd927a04a35b",
-  "version_id": "appgprj_6b1995fc82108191bdff5305733344e8~appgver_c36fff275e348191928b8bb5d78ed41b",
+  "deployment_id": "appgdep_6b19b43819608191a775c32b5ac9c52b",
+  "version_id": "appgprj_6b1995fc82108191bdff5305733344e8~appgver_294e802228308191858d85b53e3efb49",
   "status": "succeeded",
   "url": "https://macrosignal.harel-gabai-7431.chatgpt.site",
-  "updated_at": "2026-12-09T18:01:18.713029+00:00",
-  "source_commit": "21ac30bfc553c7dbda49b6295d7b18a45e56e615",
+  "updated_at": "2026-12-09T20:04:53.109849+00:00",
+  "source_commit": "549a78386ee583a8c9221fa5ea606de73019bb2d",
   "github_repository": "https://github.com/harelgabainew/macrosignal",
   "audience": "owner-only",
-  "verification": "OpenAI Sites native deployment reported succeeded. Previously validated React build copied with exact source/data parity. Browser handoff unavailable because the browser access host was unavailable."
+  "verification": "OpenAI Sites native deployment succeeded. The actual hosted static build passed all 12 browser tests locally. Hosted browser handoff unavailable: browser access host unavailable. All 6,426 factor files preserve exact decoded values through lossless history encoding."
 }
